@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Route map: Lissarda to Newcastle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>/* required styles */
 
 .leaflet-pane,
@@ -667,62 +670,175 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 </style>
 <style>
+/* ============================================================
+   Route map · Lissarda to Newcastle · matching design system
+   ============================================================ */
 :root {
-  --bg:#f3f4f6; --card:#fff; --ink:#1a1a1a; --muted:#5b6470; --line:#dfe2e7;
-  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --shared:#3b4556;
+  --bg: #eef2fb;
+  --card: #ffffff;
+  --card-2: #f7f9ff;
+  --ink: #0e1730;
+  --muted: #5c6b87;
+  --line: #e3e9f6;
+  --line-2: #cfdaef;
+  --sea: #dde7f8;
+  --shared: #34405c;
+  --s1: #6366f1; --s2: #f97316; --s3: #14b8a6; --s4: #d4a017; --s5: #ec4899; --s6: #16a34a;
+  --grad: linear-gradient(120deg, #6366f1, #8b5cf6 55%, #d946ef);
+  --dot: rgba(14, 23, 48, .055);
+  --shadow: 0 1px 2px rgba(14, 23, 48, .05), 0 14px 34px rgba(14, 23, 48, .09);
+  --shadow-lg: 0 2px 6px rgba(14, 23, 48, .07), 0 28px 70px rgba(14, 23, 48, .16);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg:#101112; --card:#191919; --ink:#ececec; --muted:#a1a8b3; --line:#2f3338;
-    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --shared:#aab3c2;
+    --bg: #070c1a; --card: #0e1728; --card-2: #101b31; --ink: #e9eefc; --muted: #8fa0c2; --line: #1d2a45; --line-2: #2a3a5c;
+    --sea: #0a1526; --shared: #a9b7d8;
+    --s1: #818cf8; --s2: #fb923c; --s3: #2dd4bf; --s4: #eab308; --s5: #f472b6; --s6: #4ade80;
+    --dot: rgba(148, 163, 184, .075);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px rgba(0, 0, 0, .5);
+    --shadow-lg: 0 2px 6px rgba(0, 0, 0, .45), 0 28px 70px rgba(0, 0, 0, .6);
+    color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg:#101112; --card:#191919; --ink:#ececec; --muted:#a1a8b3; --line:#2f3338;
-  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --shared:#aab3c2;
+  --bg: #070c1a; --card: #0e1728; --card-2: #101b31; --ink: #e9eefc; --muted: #8fa0c2; --line: #1d2a45; --line-2: #2a3a5c;
+  --sea: #0a1526; --shared: #a9b7d8;
+  --s1: #818cf8; --s2: #fb923c; --s3: #2dd4bf; --s4: #eab308; --s5: #f472b6; --s6: #4ade80;
+  --dot: rgba(148, 163, 184, .075);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, .45), 0 28px 70px rgba(0, 0, 0, .6);
+  color-scheme: dark;
 }
 * { box-sizing: border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-.wrap { max-width:1280px; margin:0 auto; padding:20px 16px 40px; }
-h1 { font-size:clamp(24px,4vw,34px); line-height:1.15; margin:0 0 6px; }
-.sub { color:var(--muted); margin:0 0 16px; max-width:70ch; }
-.layout { display:grid; grid-template-columns:340px 1fr; gap:16px; align-items:start; }
-@media (max-width:900px){ .layout{ grid-template-columns:1fr; } .layout > div:last-child{ order:-1; } }
-.card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
-.card h2 { font-size:16px; margin:0 0 8px; }
-.route { display:flex; align-items:center; gap:10px; padding:7px 0; border-top:1px solid var(--line); }
-.route:first-of-type { border-top:0; }
-.route input { width:18px; height:18px; accent-color:var(--c); flex:none; }
-.route .sw { width:14px; height:14px; border-radius:50%; background:var(--c); flex:none; }
-.route label { flex:1; cursor:pointer; font-weight:600; }
-.route label small { display:block; font-weight:400; color:var(--muted); font-size:13px; }
-.route button { all:unset; cursor:pointer; color:var(--muted); font-size:13px; padding:4px 8px; border:1px solid var(--line); border-radius:8px; }
-.route button:hover, .route button:focus-visible { color:var(--ink); border-color:var(--muted); }
-.btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-.btns button, .tog { font:inherit; font-size:14px; cursor:pointer; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:999px; padding:5px 12px; }
-.btns button:hover, .btns button:focus-visible { border-color:var(--muted); }
-#map { height:640px; border-radius:12px; border:1px solid var(--line); background:#dfe5ea; }
-.legend { display:grid; gap:8px; font-size:14px; }
-.legend div { display:flex; align-items:center; gap:10px; }
-.legend svg { flex:none; }
-details { border-top:1px solid var(--line); padding:8px 0; }
-details:first-of-type { border-top:0; }
-summary { cursor:pointer; font-weight:600; display:flex; align-items:center; gap:8px; }
-summary .sw { width:12px; height:12px; border-radius:50%; background:var(--c); }
-ol { margin:8px 0 0; padding-left:22px; color:var(--ink); font-size:14.5px; }
-ol li { margin:2px 0; }
-.note { font-size:13.5px; color:var(--muted); margin:10px 0 0; }
-.leaflet-tooltip.lbl { font:600 12px system-ui,sans-serif; padding:2px 6px; border-radius:6px; }
-.leaflet-popup-content { font:14px/1.4 system-ui,sans-serif; margin:10px 12px; }
-@media (max-width:600px){ #map{ height:460px; } }
-body.embed h1, body.embed .sub, body.embed .warn { display:none; }
-body.embed .wrap { padding:0; }
-body.embed { background:transparent; }
-.side { display:grid; gap:16px; }
-.warn { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--s4); border-radius:8px; padding:8px 12px; margin:0 0 16px; max-width:70ch; font-size:15px; }
+body {
+  margin: 0; background:
+    radial-gradient(1100px 700px at 88% -12%, color-mix(in srgb, var(--s1) 16%, transparent), transparent 62%),
+    radial-gradient(950px 660px at -12% 20%, color-mix(in srgb, var(--s3) 12%, transparent), transparent 58%),
+    radial-gradient(1000px 640px at 55% 118%, color-mix(in srgb, var(--s5) 10%, transparent), transparent 62%),
+    var(--bg);
+  color: var(--ink); font: 16px/1.65 var(--font); font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1280px; margin: 0 auto; padding: 26px 16px 48px; }
+h1 {
+  font-family: var(--display); font-size: clamp(26px, 4vw, 40px); line-height: 1.08; margin: 0 0 8px;
+  font-weight: 700; letter-spacing: -0.03em; text-wrap: balance;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 10px 26px color-mix(in srgb, var(--s1) 26%, transparent));
+}
+.sub { color: var(--muted); margin: 0 0 18px; max-width: 70ch; font-size: 16px; }
+.layout { display: grid; grid-template-columns: 340px 1fr; gap: 18px; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .layout > div:last-child { order: -1; } }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 15px 17px;
+  box-shadow: var(--shadow); transition: border-color .25s ease;
+}
+.card:hover { border-color: var(--line-2); }
+.card h2 {
+  font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  margin: 0 0 12px; color: var(--muted);
+  display: flex; align-items: center; gap: 8px;
+}
+.card h2::before { content: ""; width: 14px; height: 2px; border-radius: 2px; background: var(--grad); flex: none; }
+.route { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-top: 1px solid var(--line); border-radius: 10px; transition: background .15s ease; }
+.route:first-of-type { border-top: 0; }
+.route:hover { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.route input { width: 18px; height: 18px; accent-color: var(--c); flex: none; }
+.route .sw { width: 14px; height: 14px; border-radius: 50%; background: var(--c); flex: none; box-shadow: 0 0 10px color-mix(in srgb, var(--c) 55%, transparent); }
+.route label { flex: 1; cursor: pointer; font-weight: 600; font-size: 15px; }
+.route label small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.route button { all: unset; cursor: pointer; color: var(--muted); font: 600 12.5px var(--font); padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; transition: color .18s ease, border-color .18s ease, background .18s ease; }
+.route button:hover, .route button:focus-visible { color: var(--ink); border-color: color-mix(in srgb, var(--c) 55%, var(--line)); background: color-mix(in srgb, var(--c) 10%, transparent); }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btns button, .tog {
+  font: 500 13.5px/1 var(--font); cursor: pointer; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.btns button:hover, .btns button:focus-visible { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btns button:active { transform: scale(.96); }
+#map { height: 640px; border-radius: 20px; border: 1px solid var(--line); background: var(--sea); box-shadow: var(--shadow-lg); }
+.legend { display: grid; gap: 9px; font-size: 14px; }
+.legend div { display: flex; align-items: center; gap: 10px; }
+.legend svg { flex: none; color: var(--ink); }
+details { border-top: 1px solid var(--line); padding: 9px 0; }
+details:first-of-type { border-top: 0; }
+summary { cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px; font-size: 15px; }
+summary .sw { width: 12px; height: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 8px color-mix(in srgb, var(--c) 55%, transparent); }
+ol { margin: 8px 0 0; padding-left: 22px; color: var(--ink); font-size: 14.5px; }
+ol li { margin: 3px 0; }
+ol li::marker { color: var(--c); font-weight: 600; }
+.note { font-size: 13.5px; color: var(--muted); margin: 10px 0 0; }
+.warn {
+  background: linear-gradient(140deg, color-mix(in srgb, var(--s4) 10%, var(--card)), var(--card) 60%);
+  border: 1px solid color-mix(in srgb, var(--s4) 32%, var(--line)); border-left: 4px solid var(--s4);
+  border-radius: 12px; padding: 10px 14px; margin: 0 0 18px; max-width: 70ch; font-size: 15px;
+  box-shadow: var(--shadow);
+}
+/* floating theme toggle */
+.theme-btn {
+  position: fixed; top: 18px; right: 18px; z-index: 40;
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--line); background: color-mix(in srgb, var(--card) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--ink); box-shadow: var(--shadow);
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.theme-btn svg { display: block; }
+.theme-btn .ic-sun { display: none; }
+html[data-theme="dark"] .theme-btn .ic-sun { display: block; }
+html[data-theme="dark"] .theme-btn .ic-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .theme-btn .ic-sun { display: block; }
+  html:not([data-theme="light"]) .theme-btn .ic-moon { display: none; }
+}
+.theme-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); transform: translateY(-1px); }
+body.embed .theme-btn { display: none; }
+/* leaflet chrome */
+.leaflet-container { background: var(--sea); }
+.leaflet-bar { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); }
+.leaflet-bar a {
+  background: var(--card); color: var(--ink); border-bottom: 1px solid var(--line);
+  width: 34px; height: 34px; line-height: 34px; font-family: var(--font); font-weight: 600;
+  transition: background .15s ease;
+}
+.leaflet-bar a:hover { background: var(--card-2); }
+.leaflet-bar a.leaflet-disabled { background: var(--card); color: var(--muted); }
+.leaflet-popup-content-wrapper { border-radius: 14px; background: var(--card); color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-lg); padding: 2px; }
+.leaflet-popup-tip { background: var(--card); border: 1px solid var(--line); box-shadow: none; }
+.leaflet-popup-content { font: 14px/1.5 var(--font); margin: 10px 12px; }
+.leaflet-popup-content p { margin: 10px 0; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); font: 16px/22px var(--font); padding: 4px 6px 0 0; }
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--ink); }
+.leaflet-tooltip.lbl {
+  font: 600 12px/1.3 var(--font); padding: 3px 9px; border-radius: 8px; border: 0;
+  background: var(--card); color: var(--ink); box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--card) 88%, transparent) !important;
+  color: color-mix(in srgb, var(--muted) 60%, var(--ink)); border-radius: 8px 0 0 0; padding: 2px 8px; font-size: 11px; font-family: var(--font);
+}
+.leaflet-control-attribution a { color: var(--muted); text-decoration: none; }
+.leaflet-control-attribution a:hover { color: var(--ink); }
+.leaflet-container a { color: color-mix(in srgb, var(--s1) 85%, var(--ink)); }
+@media (max-width: 600px) { #map { height: 460px; } }
+body.embed h1, body.embed .sub, body.embed .warn { display: none; }
+body.embed .wrap { padding: 0; }
+body.embed { background: transparent; }
+.side { display: grid; gap: 16px; }
+body { margin: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: .01ms !important; } }
+
 </style>
+<script>try{var t=localStorage.getItem("ln-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
+<button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg class="ic-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20.6 14.4A8.5 8.5 0 0 1 9.6 3.4a.7.7 0 0 0-1-1 8.5 8.5 0 1 0 12 12 .7.7 0 0 0-1-1z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></g></svg></button>
 <div class="wrap">
   <h1>Route map: Lissarda to Newcastle, Wicklow</h1>
   <p class="sub">Every journey on one map. Tick a route to show or hide it, and tap any line or dot to see what it is.</p>
@@ -981,9 +1097,27 @@ body.embed { background:transparent; }
     document.querySelectorAll("#legend line[stroke^='#']").forEach(function (l) { l.setAttribute("stroke", colour("shared")); });
   }
   if (window.matchMedia) window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", recolour);
+  new MutationObserver(recolour).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   function tell() { try { parent.postMessage({ routeMapHeight: document.documentElement.scrollHeight }, "*"); } catch (e) {} }
   window.addEventListener("resize", tell); window.addEventListener("load", tell); setTimeout(tell, 300);
   setTimeout(function () { map.invalidateSize(); }, 100);
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement, btn = document.getElementById("themeBtn");
+  function isDark() {
+    var t = root.getAttribute("data-theme");
+    if (t === "dark") return true;
+    if (t === "light") return false;
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  if (btn) btn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ln-theme", next); } catch (e) {}
+  });
 })();
 </script>
 </body>

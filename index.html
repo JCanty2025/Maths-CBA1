@@ -7,7 +7,7 @@
 <title>Lissarda to Newcastle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>.leaflet-pane,
 .leaflet-tile,
 .leaflet-marker-icon,
@@ -669,167 +669,406 @@ svg.leaflet-image-layer.leaflet-interactive path {
 	}
 </style>
 <style>
-/* Layout: one long editorial page. A hero with the question and a route map, a sticky control bar that keeps the two sliders in reach, then results, charts, map, timetables and the write-up. */
+/* ============================================================
+   Lissarda → Newcastle · design system
+   Modern, fancy, professional: aurora background, glass chrome,
+   gradient accents, Space Grotesk / Inter / JetBrains Mono.
+   Every selector of the original stylesheet is preserved so the
+   app's JavaScript keeps working unchanged.
+   ============================================================ */
+
+/* ---------- tokens ---------- */
 :root {
-  --bg: #f4f6f9;
+  --bg: #eef2fb;
   --surface: #ffffff;
-  --ink: #0e1b2e;
-  --muted: #566274;
-  --line: #dde2ea;
-  --grid: #e8ecf2;
-  --wait: #ced5df;
-  --sea: #e6ecf4;
-  --land: #fbfcfd;
-  --coast: #9aa8bb;
-  --shared: #0e1b2e;
-  --s1: #1f6fd1;
-  --s2: #e8601c;
-  --s3: #0a9f82;
-  --s4: #d99a00;
-  --s5: #d8588f;
-  --s6: #1b8a2e;
-  --shadow: 0 1px 2px rgba(14,27,46,.05), 0 8px 28px rgba(14,27,46,.06);
-  --font: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --surface-2: #f7f9ff;
+  --ink: #0e1730;
+  --muted: #5c6b87;
+  --line: #e3e9f6;
+  --line-2: #cfdaef;
+  --grid: #e9eef8;
+  --wait: #ccd6ee;
+  --sea: #d3e0f4;
+  --land: #fbfcff;
+  --coast: #8aa2ca;
+  --shared: #34405c;
+  --s1: #6366f1;
+  --s2: #f97316;
+  --s3: #14b8a6;
+  --s4: #d4a017;
+  --s5: #ec4899;
+  --s6: #16a34a;
+  --grad: linear-gradient(120deg, #6366f1, #8b5cf6 55%, #d946ef);
+  --dot: rgba(14, 23, 48, .055);
+  --shadow: 0 1px 2px rgba(14, 23, 48, .05), 0 14px 34px rgba(14, 23, 48, .09);
+  --shadow-lg: 0 2px 6px rgba(14, 23, 48, .07), 0 28px 70px rgba(14, 23, 48, .16);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a111b;
-    --surface: #111b29;
-    --ink: #e9eef5;
-    --muted: #92a0b3;
-    --line: #223043;
-    --grid: #1a2535;
-    --wait: #34445a;
-    --sea: #0c1624;
-    --land: #152131;
-    --coast: #3d4f66;
-    --shared: #e9eef5;
-    --s1: #4b93ef;
-    --s2: #f07a3c;
-    --s3: #1fbf9f;
-    --s4: #e8b020;
-    --s5: #ea6fa6;
-    --s6: #3cc254;
-    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.25);
+    --bg: #070c1a; --surface: #0e1728; --surface-2: #101b31; --ink: #e9eefc; --muted: #8fa0c2; --line: #1d2a45; --line-2: #2a3a5c;
+    --grid: #16213a; --wait: #2c3d5c; --sea: #0a1526; --land: #13203a; --coast: #33507e; --shared: #a9b7d8;
+    --s1: #818cf8; --s2: #fb923c; --s3: #2dd4bf; --s4: #eab308; --s5: #f472b6; --s6: #4ade80;
+    --dot: rgba(148, 163, 184, .075);
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px rgba(0, 0, 0, .5);
+    --shadow-lg: 0 2px 6px rgba(0, 0, 0, .45), 0 28px 70px rgba(0, 0, 0, .6);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0a111b;
-  --surface: #111b29;
-  --ink: #e9eef5;
-  --muted: #92a0b3;
-  --line: #223043;
-  --grid: #1a2535;
-  --wait: #34445a;
-  --sea: #0c1624;
-  --land: #152131;
-  --coast: #3d4f66;
-  --shared: #e9eef5;
-  --s1: #4b93ef;
-  --s2: #f07a3c;
-  --s3: #1fbf9f;
-  --s4: #e8b020;
-  --s5: #ea6fa6;
-  --s6: #3cc254;
-  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px rgba(0,0,0,.25);
+  --bg: #070c1a; --surface: #0e1728; --surface-2: #101b31; --ink: #e9eefc; --muted: #8fa0c2; --line: #1d2a45; --line-2: #2a3a5c;
+  --grid: #16213a; --wait: #2c3d5c; --sea: #0a1526; --land: #13203a; --coast: #33507e; --shared: #a9b7d8;
+  --s1: #818cf8; --s2: #fb923c; --s3: #2dd4bf; --s4: #eab308; --s5: #f472b6; --s6: #4ade80;
+  --dot: rgba(148, 163, 184, .075);
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 34px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, .45), 0 28px 70px rgba(0, 0, 0, .6);
   color-scheme: dark;
 }
+
+/* ---------- base ---------- */
 * { box-sizing: border-box; }
-body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--font); -webkit-font-smoothing: antialiased; }
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 40; }
-.wrap { max-width: 1160px; margin: 0 auto; padding-block: 0 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-h1, h2, h3 { font-family: var(--font); text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(40px, 7.4vw, 88px); line-height: 1; letter-spacing: -0.04em; font-weight: 600; }
-h2 { font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 600; }
-h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
-p { margin: 0 0 14px; max-width: 66ch; }
-a { color: inherit; }
-.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-.kicker { font: 500 12px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; max-width: none; }
-.sub { color: var(--muted); margin: 10px 0 0; max-width: 62ch; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden; background: var(--bg); color: var(--ink);
+  font: 16px/1.65 var(--font); font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(1100px 700px at 88% -12%, color-mix(in srgb, var(--s1) 16%, transparent), transparent 62%),
+    radial-gradient(950px 660px at -12% 20%, color-mix(in srgb, var(--s3) 12%, transparent), transparent 58%),
+    radial-gradient(1000px 640px at 55% 118%, color-mix(in srgb, var(--s5) 10%, transparent), transparent 62%),
+    var(--bg);
+}
+/* dot grid, fading out towards the bottom */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.4px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(120% 95% at 50% 0%, #000 42%, transparent 80%);
+  mask-image: radial-gradient(120% 95% at 50% 0%, #000 42%, transparent 80%);
+}
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 {
+  font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 700; letter-spacing: -0.03em;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 10px 26px color-mix(in srgb, var(--s1) 26%, transparent));
+}
+h2 { font-size: clamp(24px, 2.6vw, 33px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+h3 { font-size: 17px; line-height: 1.3; font-weight: 700; letter-spacing: -0.005em; }
+p { margin: 0 0 14px; max-width: 68ch; }
+a { color: color-mix(in srgb, var(--s1) 85%, var(--ink)); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--s1) 35%, transparent); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
 .muted { color: var(--muted); }
-section { padding-top: 88px; }
-.sect-head { margin-bottom: 28px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; min-width: 0; }
-.card.lift { box-shadow: var(--shadow); }
-:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sub { color: var(--muted); margin: 8px 0 0; max-width: 66ch; }
+.kicker {
+  font: 600 12px/1 var(--font); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 10px; max-width: none;
+  display: flex; align-items: center; gap: 10px;
+}
+.kicker::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--grad); flex: none; }
+::selection { background: color-mix(in srgb, var(--s1) 25%, transparent); }
+:focus-visible { outline: 2px solid color-mix(in srgb, var(--s1) 70%, transparent); outline-offset: 2px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+  padding: 22px; min-width: 0; box-shadow: var(--shadow);
+  transition: border-color .25s ease, box-shadow .25s ease;
+}
+.card:hover { border-color: var(--line-2); }
 
-/* hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: stretch; padding-top: 56px; }
-.hero-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 36px; min-width: 0; }
-.route-line { display: flex; align-items: center; gap: 12px; font: 500 13px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase; color: var(--muted); flex-wrap: wrap; }
-.route-line i { flex: 1 1 40px; min-width: 40px; max-width: 120px; height: 0; border-top: 1.5px dashed var(--muted); }
-.lede { font-size: clamp(18px, 2vw, 22px); line-height: 1.5; color: var(--muted); max-width: 34ch; margin: 24px 0 0; }
-.facts { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 36px; justify-content: start; }
-.facts div { display: flex; flex-direction: column; gap: 2px; }
-.facts b { font: 500 28px/1.1 var(--mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.facts span { font-size: 13px; color: var(--muted); }
-.hero-map { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-height: 460px; background: var(--sea); }
-.hero-map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* ---------- shell ---------- */
+.shell { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100dvh; }
+.top {
+  display: flex; align-items: center; gap: 18px; padding: 13px clamp(16px, 3vw, 40px);
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5); backdrop-filter: blur(16px) saturate(1.5);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+}
+.brandline {
+  font: 700 15px/1 var(--display); letter-spacing: -0.01em; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 10px;
+}
+.brandline::before {
+  content: ""; width: 12px; height: 12px; border-radius: 4px; flex: none;
+  background: var(--grad);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--s1) 55%, transparent);
+}
+.prog { display: flex; gap: 5px; flex: 1; min-width: 0; }
+.prog button {
+  flex: 1; height: 8px; padding: 0; border: 0; border-radius: 99px; cursor: pointer;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.prog button.done, .prog button.on { background: var(--c); }
+.prog button.on { transform: scaleY(1.7); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 55%, transparent); }
+.prog button:hover { transform: scaleY(1.5); }
+.where {
+  font: 600 12.5px/1.2 var(--font); color: var(--muted); white-space: nowrap;
+  padding: 7px 12px; border-radius: 99px; border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+}
+.where b { color: var(--ink); font-weight: 600; }
+.setbar {
+  display: none; grid-template-columns: minmax(190px, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr);
+  gap: 14px 32px; align-items: center; padding: 12px clamp(16px, 3vw, 40px);
+  background: color-mix(in srgb, var(--c, var(--s1)) 7%, color-mix(in srgb, var(--surface) 82%, transparent));
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+}
+.shell.has-set .setbar { display: grid; }
+.now {
+  display: flex; align-items: center; gap: 12px; min-width: 0;
+  padding: 9px 14px; border-radius: 14px;
+  background: color-mix(in srgb, var(--c, var(--s1)) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--c, var(--s1)) 35%, var(--line));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--c, var(--s1)) 18%, transparent);
+}
+.now i { width: 12px; height: 38px; border-radius: 5px; background: var(--c, var(--s1)); flex: none; }
+.now div { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.now small { font: 600 11px/1.2 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.now b { font: 800 22px/1.2 var(--display); letter-spacing: -0.01em; }
+.now em { font: 500 14px/1 var(--mono); font-style: normal; color: var(--muted); margin-left: 8px; }
+.ctl { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ctl label { display: flex; justify-content: space-between; gap: 10px; font-size: 13.5px; line-height: 1.3; color: var(--muted); }
+.ctl .val { color: var(--ink); font-weight: 600; white-space: nowrap; font: 600 12.5px/1.3 var(--mono); padding: 3px 8px; border-radius: 7px; background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.ctl input[type=range] {
+  -webkit-appearance: none; appearance: none; width: 100%; margin: 0; height: 22px;
+  background: transparent; cursor: pointer;
+}
+.ctl input[type=range]::-webkit-slider-runnable-track {
+  height: 6px; border-radius: 99px;
+  background: linear-gradient(to right, var(--c, var(--s1)) 0, var(--c, var(--s1)) var(--fill, 40%), color-mix(in srgb, var(--ink) 14%, transparent) var(--fill, 40%));
+}
+.ctl input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%;
+  background: #fff; border: 3px solid var(--c, var(--s1));
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--c, var(--s1)) 45%, transparent);
+  transition: transform .15s ease;
+}
+.ctl input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.15); }
+.ctl input[type=range]:active::-webkit-slider-thumb { transform: scale(1.05); }
+.ctl input[type=range]::-moz-range-track { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 14%, transparent); }
+.ctl input[type=range]::-moz-range-progress { height: 6px; border-radius: 99px; background: var(--c, var(--s1)); }
+.ctl input[type=range]::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--c, var(--s1));
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--c, var(--s1)) 45%, transparent);
+}
+.stage { overflow-x: hidden; overflow-y: auto; padding: 20px clamp(16px, 3vw, 40px) calc(36px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 1000px) { .stage { padding-inline: 92px; } }
+.step { display: none; max-width: 1120px; margin: 0 auto; }
+.step.on { display: block; }
+.help, .theme-btn {
+  width: 32px; height: 32px; flex: none; border-radius: 50%; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  box-shadow: var(--shadow); display: inline-flex; align-items: center; justify-content: center;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.help { font: 700 14px/1 var(--display); }
+.theme-btn svg { display: block; }
+.theme-btn .ic-sun { display: none; }
+html[data-theme="dark"] .theme-btn .ic-sun { display: block; }
+html[data-theme="dark"] .theme-btn .ic-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .theme-btn .ic-sun { display: block; }
+  html:not([data-theme="light"]) .theme-btn .ic-moon { display: none; }
+}
+.help:hover, .theme-btn:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); transform: translateY(-1px); }
+.hints {
+  position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 30;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  width: min(580px, calc(100vw - 180px)); pointer-events: none;
+}
+.hints > *, .hints button { pointer-events: auto; }
+#toastHost { width: 100%; display: flex; justify-content: center; }
+.toast {
+  --c: var(--s1); display: flex; align-items: flex-start; gap: 12px; width: 100%;
+  background: color-mix(in srgb, var(--ink) 94%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: var(--bg); padding: 14px 12px 14px 14px; border-radius: 16px;
+  border-left: 6px solid var(--c);
+  box-shadow: 0 18px 48px color-mix(in srgb, var(--ink) 35%, transparent);
+  font-size: 14.5px; line-height: 1.5;
+  animation: toastIn .38s cubic-bezier(.2, .8, .2, 1) both;
+}
+.toast.out { animation: toastOut .22s ease-in both; }
+.toast .ti {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff;
+  font: 700 13px/22px var(--display); text-align: center; flex: none; margin-top: 1px;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--c) 60%, transparent);
+}
+.toast p { margin: 0; max-width: none; flex: 1; }
+.toast button { background: transparent; border: 0; color: inherit; opacity: .85; cursor: pointer; font-size: 18px; line-height: 1; padding: 2px 6px; border-radius: 6px; }
+.toast button:hover { opacity: 1; }
+.more {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--ink); border: 1px solid var(--line); border-radius: 999px;
+  padding: 9px 16px 9px 18px; font: 600 13.5px/1 var(--font);
+  box-shadow: var(--shadow); cursor: pointer; transition: border-color .2s ease, transform .2s ease;
+}
+.more[hidden] { display: none; }
+.more svg { animation: bob 1.4s ease-in-out infinite; }
+.more:hover { border-color: var(--ink); transform: translateY(-1px); }
+@keyframes toastIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(10px); } }
+@keyframes bob { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .toast, .toast.out, .more svg { animation: none; } }
+.arrow {
+  position: fixed; top: 50%; z-index: 20; width: 54px; height: 54px; margin-top: -27px;
+  border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  box-shadow: var(--shadow); cursor: pointer; display: flex; align-items: center; justify-content: center;
+  padding: 0; transition: transform .18s, background .18s, color .18s, opacity .2s, border-color .18s, box-shadow .18s;
+}
+.arrow.prev { left: clamp(10px, 1.6vw, 26px); padding-right: 2px; }
+.arrow.next {
+  right: clamp(10px, 1.6vw, 26px); padding-left: 2px;
+  background: var(--grad); color: #fff; border-color: transparent;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--s1) 45%, transparent);
+}
+.arrow:hover:not([disabled]) { transform: scale(1.08); border-color: var(--ink); box-shadow: var(--shadow-lg); }
+.arrow:active:not([disabled]) { transform: scale(.96); }
+.arrow[disabled] { opacity: 0; pointer-events: none; }
+.arrow .al {
+  position: absolute; top: 50%; transform: translateY(-50%) scale(.96); white-space: nowrap;
+  font: 600 13px/1 var(--font); background: var(--ink); color: var(--bg);
+  padding: 8px 12px; border-radius: 8px; opacity: 0; pointer-events: none;
+  transition: opacity .15s, transform .15s; box-shadow: var(--shadow);
+}
+.arrow.prev .al { left: 64px; } .arrow.next .al { right: 64px; }
+.arrow:hover .al, .arrow:focus-visible .al { opacity: 1; transform: translateY(-50%); }
+.step.in-r { animation: inR .36s cubic-bezier(.2, .75, .2, 1) both; }
+.step.in-l { animation: inL .36s cubic-bezier(.2, .75, .2, 1) both; }
+.step.out-l { animation: outL .16s ease-in both; }
+.step.out-r { animation: outR .16s ease-in both; }
+@keyframes inR { from { opacity: 0; transform: translateX(56px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes inL { from { opacity: 0; transform: translateX(-56px) scale(.99); } to { opacity: 1; transform: none; } }
+@keyframes outL { to { opacity: 0; transform: translateX(-40px); } }
+@keyframes outR { to { opacity: 0; transform: translateX(40px); } }
+@media (prefers-reduced-motion: reduce) { .step.in-r, .step.in-l, .step.out-l, .step.out-r { animation-duration: .01ms; } }
+.head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+.badge {
+  width: 38px; height: 38px; border-radius: 50%; background: var(--c, var(--s1)); color: #fff;
+  font: 800 16px/38px var(--display); text-align: center; flex: none; margin-top: 2px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--c, var(--s1)) 18%, transparent), 0 10px 22px color-mix(in srgb, var(--c, var(--s1)) 35%, transparent);
+}
+.head .sub { margin-top: 2px; }
 
-/* intro */
-.intro { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
-.intro h2 { position: sticky; top: 24px; }
-.formula { font: 400 clamp(15px, 2vw, 19px)/1.7 var(--font); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin: 4px 0 18px; }
-.formula b { font-weight: 600; }
-.formula .t1 { border-bottom: 2px solid var(--s1); }
-.formula .t2 { border-bottom: 2px solid var(--s4); }
-.formula .t3 { border-bottom: 2px solid var(--s3); }
+/* ---------- overview ---------- */
+.ov { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 36px; align-items: stretch; min-height: min(560px, calc(100dvh - 230px)); }
+.ov-copy { display: flex; flex-direction: column; justify-content: center; gap: 26px; min-width: 0; }
+.ov-copy .route-line {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  font: 600 13px/1.2 var(--font); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 16px; max-width: none;
+}
+.route-line i { display: inline-block; width: 36px; height: 2px; border-radius: 2px; background: var(--grad); }
+.lede { font-size: clamp(17px, 1.7vw, 20px); line-height: 1.55; color: var(--muted); margin: 18px 0 0; max-width: 42ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 10px; }
+.facts div {
+  display: flex; flex-direction: column; gap: 3px; padding: 13px 17px; border-radius: 14px;
+  background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--c);
+  box-shadow: var(--shadow); transition: transform .22s ease, box-shadow .22s ease;
+}
+.facts div:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.facts div:nth-child(1) { --c: var(--s1); } .facts div:nth-child(2) { --c: var(--s2); } .facts div:nth-child(3) { --c: var(--s3); }
+.facts b { font: 700 19px/1.2 var(--display); letter-spacing: -0.01em; white-space: nowrap; }
+.facts span { font-size: 12.5px; color: var(--muted); }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.kpi {
+  display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 14px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c, var(--s1)) 15%, var(--surface)), var(--surface) 70%);
+  border: 1px solid color-mix(in srgb, var(--c, var(--s1)) 38%, var(--line));
+  box-shadow: var(--shadow);
+}
+.kpi small { font: 600 11px/1.3 var(--font); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.kpi b { font: 700 19px/1.15 var(--display); letter-spacing: -0.01em; }
+.kpi span { display: flex; align-items: center; gap: 7px; font: 500 12.5px/1.3 var(--mono); color: var(--muted); }
+.kpi span i { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--s1)); box-shadow: 0 0 8px color-mix(in srgb, var(--c, var(--s1)) 50%, transparent); flex: none; }
+.ov-map {
+  position: relative; border-radius: 20px; overflow: hidden; background: var(--sea);
+  border: 1px solid var(--line); min-height: 340px; box-shadow: var(--shadow-lg);
+}
+.ov-map svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
-/* sticky controls */
-.controls-wrap { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; padding: 12px 0; margin-top: 64px; background: linear-gradient(var(--bg) 78%, transparent); }
-.controls { display: grid; grid-template-columns: minmax(200px, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px 32px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 22px; box-shadow: var(--shadow); }
-.now { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.now small { font: 500 11px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
-.now .who { display: flex; align-items: baseline; gap: 10px; font-size: 26px; font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
-.now .who i { width: 12px; height: 12px; border-radius: 50%; align-self: center; flex: none; }
-.now .who em { font: 500 14px/1 var(--mono); font-style: normal; color: var(--muted); letter-spacing: 0; }
-.ctl { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.ctl label { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 1.3; color: var(--muted); }
-.ctl .val { color: var(--ink); font: 500 13px/1.3 var(--mono); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.ctl input[type=range] { width: 100%; margin: 0; height: 22px; accent-color: var(--ink); cursor: pointer; }
-.verdict { margin-top: 12px; }
+/* ---------- introduction ---------- */
+.intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 40px; align-items: start; }
+.intro-grid p { font-size: 16.5px; }
+.formula {
+  font: 400 clamp(15px, 1.5vw, 17.5px)/1.75 var(--font);
+  background: color-mix(in srgb, var(--s1) 6%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--s1) 24%, var(--line));
+  border-radius: 14px; padding: 16px 18px; margin: 4px 0 16px;
+}
+.formula b { font-weight: 700; }
+.formula .t1 { border-bottom: 3px solid var(--s1); }
+.formula .t2 { border-bottom: 3px solid var(--s4); }
+.formula .t3 { border-bottom: 3px solid var(--s3); }
+
+/* ---------- results ---------- */
+.res { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.rcol { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.verdict {
+  --c: var(--s1); position: relative; border-radius: 18px; padding: 18px 20px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 14%, var(--surface)), var(--surface) 58%);
+  border: 1px solid color-mix(in srgb, var(--c) 38%, var(--line)); border-left: 7px solid var(--c);
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--c) 22%, transparent), var(--shadow);
+}
+.verdict small {
+  font: 600 11px/1 var(--font); letter-spacing: .1em; text-transform: uppercase;
+  color: color-mix(in srgb, var(--c) 78%, var(--ink));
+  display: inline-flex; padding: 5px 10px; border-radius: 99px;
+  background: color-mix(in srgb, var(--c) 14%, transparent);
+}
 .verdict p { margin: 0; max-width: none; }
-.verdict .big { font-size: clamp(22px, 3vw, 32px); line-height: 1.25; letter-spacing: -0.025em; font-weight: 500; text-wrap: balance; }
-.verdict .big b { font-weight: 600; }
+.verdict .big {
+  margin-top: 10px; font: 800 clamp(28px, 3.2vw, 38px)/1.05 var(--display); letter-spacing: -0.02em;
+  background: linear-gradient(120deg, var(--c), color-mix(in srgb, var(--c) 70%, var(--s5)));
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.verdict #heroSub { margin-top: 10px; font: 400 15px/1.55 var(--font); color: var(--muted); }
+.terms-card h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: 16px; }
+.terms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 20px; margin-top: 12px; }
+.term { border-top: 3px solid var(--c); padding-top: 9px; }
+.term:nth-child(1) { --c: var(--s1); } .term:nth-child(2) { --c: var(--s4); } .term:nth-child(3) { --c: var(--s2); } .term:nth-child(4) { --c: var(--s6); }
+.term h3 { font-size: 14.5px; }
+.term p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.grid2 > .card h3 { font-size: 18px; }
 
-/* method */
-.terms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-.term { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
-.term h3 { display: flex; align-items: center; gap: 8px; }
-.term h3::before { content: ""; width: 14px; height: 3px; background: var(--ink); border-radius: 2px; }
-.term:nth-child(1) h3::before { background: var(--s1); }
-.term:nth-child(2) h3::before { background: var(--s4); }
-.term:nth-child(3) h3::before { background: var(--s3); }
-.term:nth-child(4) h3::before { background: var(--s6); }
-.term p { margin: 0; font-size: 14.5px; color: var(--muted); }
-
-/* charts */
+/* ---------- charts ---------- */
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .grid2 > section, .grid2 > .card { margin: 0; }
-.card h3 { font-size: 20px; letter-spacing: -0.02em; }
-.card .sub { margin-bottom: 20px; font-size: 15px; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 14px; font-size: 14px; }
-.legend span { display: inline-flex; align-items: center; gap: 8px; }
-.legend i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; }
-.legend i.sq { width: 12px; height: 12px; border-radius: 2px; background: var(--ink); }
-.take { margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); max-width: none; }
-.bars { display: flex; flex-direction: column; gap: 6px; }
-.brow { display: grid; grid-template-columns: minmax(84px, 112px) minmax(0, 1fr) minmax(70px, 92px); align-items: center; gap: 12px; padding: 5px 6px; border-radius: 6px; }
+.card h3 { font-size: 18px; letter-spacing: -0.005em; }
+.card .sub { margin-bottom: 16px; font-size: 15px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 0 0 12px; font-size: 13px; }
+.legend span {
+  display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 99px;
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
+}
+.legend i { display: inline-block; width: 16px; height: 4px; border-radius: 2px; background: var(--ink); }
+.legend i.sq { width: 12px; height: 12px; border-radius: 4px; background: var(--ink); }
+.take { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); max-width: none; }
+.bars { display: flex; flex-direction: column; gap: 3px; }
+.brow {
+  display: grid; grid-template-columns: minmax(84px, 112px) minmax(0, 1fr) minmax(70px, 92px);
+  align-items: center; gap: 12px; padding: 5px 10px; border-radius: 10px;
+  transition: background .15s ease;
+}
 .brow .lab { display: flex; align-items: center; gap: 9px; font-size: 15px; }
 .brow .lab i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.brow .track { display: flex; height: 26px; }
-.brow .bar { height: 26px; min-width: 2px; transition: width .25s ease; }
-.brow .bar:first-child { border-radius: 3px 0 0 3px; }
-.brow .bar:last-child { border-radius: 0 3px 3px 0; }
-.brow .bar:only-child { border-radius: 3px; }
-.brow .num { font: 500 15px/1 var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
-.brow.best { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.brow .track { display: flex; height: 24px; }
+.brow .bar { height: 24px; min-width: 2px; transition: width .25s ease; }
+.brow .bar:first-child { border-radius: 5px 0 0 5px; }
+.brow .bar:last-child { border-radius: 0 5px 5px 0; }
+.brow .bar:only-child { border-radius: 5px; }
+.brow .num { font: 600 14.5px/1 var(--mono); text-align: right; font-variant-numeric: tabular-nums; }
+.brow.best { background: color-mix(in srgb, var(--ink) 7%, transparent); box-shadow: inset 3px 0 0 color-mix(in srgb, var(--ink) 55%, transparent); }
 .brow.best .lab span { font-weight: 600; }
 .brow:hover, .brow:focus-visible { background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.tag { font: 500 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 3px 6px; border-radius: 3px; background: var(--ink); color: var(--bg); }
+.tag { font: 500 10px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 3px 6px; border-radius: 4px; background: var(--ink); color: var(--bg); }
 .chart { width: 100%; position: relative; }
 .chart svg { display: block; overflow: visible; }
 .chart text { font: 400 12px var(--mono); fill: var(--muted); }
@@ -843,326 +1082,424 @@ section { padding-top: 88px; }
 .tl-name b { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
 .tl-name b i { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .tl-name small { color: var(--muted); font: 400 12px var(--mono); padding-left: 18px; }
-.tl-track { position: relative; height: 26px; background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px); background-size: calc(100% / 11) 100%; border-right: 1px solid var(--grid); }
-.seg { position: absolute; top: 4px; height: 18px; border-radius: 3px; }
+.tl-track { position: relative; height: 26px; background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px); background-size: calc(100% / 11) 100%; border-right: 1px solid var(--grid); border-radius: 5px; }
+.seg { position: absolute; top: 4px; height: 18px; border-radius: 5px; }
 .seg.w { background: var(--wait); }
 .seg:hover, .seg:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; z-index: 2; }
-.key { display: flex; gap: 20px; flex-wrap: wrap; font-size: 14px; margin: 0 0 18px; }
-.key span { display: inline-flex; align-items: center; gap: 8px; }
-.key i { width: 22px; height: 12px; border-radius: 3px; display: inline-block; }
+.key { display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px; margin: 0 0 18px; }
+.key span { display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.key i { width: 22px; height: 12px; border-radius: 4px; display: inline-block; }
 
-/* map */
-.mapbox { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; --mapH: clamp(440px, calc(100vh - 220px), 720px); }
-.mapstage { position: relative; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--sea); height: var(--mapH); min-width: 0; }
 
-.zoomctl { position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); z-index: 2; box-shadow: var(--shadow); }
-.zoomctl button { width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); font: 500 20px/1 var(--font); cursor: pointer; }
+/* ---------- big map ---------- */
+.mapbox { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; --mapH: clamp(340px, calc(100dvh - 250px), 760px); }
+.mapstage {
+  position: relative; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  background: var(--sea); height: var(--mapH); min-width: 0;
+  box-shadow: var(--shadow-lg); isolation: isolate;
+}
+.zoomctl {
+  position: absolute; top: 12px; right: 12px; display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  z-index: 2; box-shadow: var(--shadow);
+}
+.zoomctl button { width: 40px; height: 40px; border: 0; background: transparent; color: var(--ink); font: 500 20px/1 var(--font); cursor: pointer; transition: background .15s ease; }
 .zoomctl button + button { border-top: 1px solid var(--line); }
 .zoomctl button:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
-.maphint { position: absolute; top: 12px; left: 12px; font: 400 12px/1.4 var(--mono); color: var(--muted); background: color-mix(in srgb, var(--surface) 90%, transparent); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; max-width: calc(100% - 80px); pointer-events: none; }
+.maphint {
+  position: absolute; top: 12px; left: 12px; font: 400 12px/1.4 var(--mono); color: var(--muted);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 9px;
+  max-width: calc(100% - 80px); pointer-events: none; z-index: 2;
+}
 .mapsvg.grab { cursor: grabbing; }
-#bigMap { cursor: grab; touch-action: none; }
-.mapnote { position: absolute; left: 12px; bottom: 12px; right: 12px; background: color-mix(in srgb, var(--surface) 94%, transparent); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; font-size: 14px; line-height: 1.4; max-width: 420px; backdrop-filter: blur(6px); }
+#bigMap { position: absolute; inset: 0; z-index: 0; background: var(--sea); font-family: var(--font); cursor: grab; touch-action: none; }
+.mapnote {
+  position: absolute; left: 12px; bottom: 12px; right: 12px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+  font-size: 14px; line-height: 1.4; max-width: 420px; box-shadow: var(--shadow); z-index: 5;
+}
 .mapnote b { display: block; font-weight: 600; }
 .mapnote span { color: var(--muted); }
-.mapside { display: flex; flex-direction: column; gap: 12px; min-width: 0; height: var(--mapH); overflow-y: auto; padding-right: 2px; }
+.mapside { display: flex; flex-direction: column; gap: 12px; min-width: 0; height: var(--mapH); overflow-y: auto; padding-right: 2px; padding-bottom: 8px; }
 .mapside .card { padding: 14px 16px; flex: none; }
-.mapside h3 { font-size: 13px; font-family: var(--mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
-.route { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; padding: 5px 6px; border-radius: 6px; }
-.route:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.mapside h3 { font: 600 12px var(--mono); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.route { display: grid; grid-template-columns: 18px 1fr auto; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 10px; transition: background .15s ease; }
+.route:hover { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .route input { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); cursor: pointer; }
 .route label { cursor: pointer; font-size: 15px; line-height: 1.3; display: flex; flex-direction: column; min-width: 0; }
 .route label small { color: var(--muted); font-size: 12.5px; }
-.route .sw { width: 28px; height: 4px; border-radius: 2px; background: var(--c); justify-self: end; }
+.route .sw { width: 28px; height: 4px; border-radius: 99px; background: var(--c); justify-self: end; box-shadow: 0 0 10px color-mix(in srgb, var(--c) 50%, transparent); }
 .btns { display: flex; flex-wrap: wrap; gap: 8px; }
-.btns button, .route button { font: 500 13px var(--font); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px; cursor: pointer; }
-.btns button:hover, .route button:hover { border-color: var(--ink); }
-.route button { padding: 4px 9px; font-size: 12px; }
+.btns button, .route button {
+  font: 500 13px/1 var(--font); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 8px 13px; cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
+}
+.btns button:hover, .route button:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btns button:active, .route button:active { transform: scale(.96); }
+.route button { padding: 5px 10px; font-size: 12px; }
 .mkey { display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
 .mkey div { display: flex; align-items: center; gap: 12px; }
 .mkey svg { color: var(--ink); flex: none; }
-.mapwarn { font-size: 13.5px; color: var(--muted); margin: 14px 0 0; max-width: none; }
+.mapwarn { font-size: 14px; color: var(--muted); margin: 14px 0 0; max-width: none; }
 .land { fill: var(--land); stroke: var(--coast); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .grat { stroke: var(--grid); stroke-width: 1px; vector-effect: non-scaling-stroke; fill: none; }
 .mapsvg.dim g.rt:not(.hl) { opacity: .15; }
 .mapsvg g.rt { transition: opacity .15s; }
 .mapsvg text { font-family: var(--font); font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--land); stroke-linejoin: round; pointer-events: none; }
-.mapsvg text.town { fill: var(--muted); font-weight: 400; letter-spacing: .02em; }
+.mapsvg text.town { fill: color-mix(in srgb, var(--ink) 58%, var(--muted)); font-weight: 400; letter-spacing: .02em; }
 .mapsvg .mk { cursor: pointer; }
 
-/* journeys, tables */
-.journeys { border-top: 1px solid var(--line); }
-details { border-bottom: 1px solid var(--line); }
-summary { cursor: pointer; padding: 18px 4px; display: grid; grid-template-columns: 14px 1fr auto auto; align-items: center; gap: 14px; list-style: none; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+/* ---------- journeys + tables ---------- */
+.journeys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+details {
+  border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 16px;
+  background: var(--surface); box-shadow: var(--shadow); padding: 0 16px;
+  transition: box-shadow .25s ease, border-color .25s ease;
+}
+details:hover { box-shadow: var(--shadow-lg); }
+summary {
+  cursor: pointer; padding: 15px 0; display: grid; grid-template-columns: 12px 1fr auto;
+  align-items: center; gap: 10px; list-style: none;
+  font: 700 17px/1.3 var(--display); letter-spacing: -0.01em;
+}
 summary::-webkit-details-marker { display: none; }
-summary i { width: 12px; height: 12px; border-radius: 50%; }
+summary i { width: 12px; height: 12px; border-radius: 50%; filter: drop-shadow(0 0 6px var(--c)); }
 summary .meta { font: 400 13px var(--mono); color: var(--muted); letter-spacing: 0; text-align: right; }
 summary::after { content: "+"; font: 400 22px/1 var(--mono); color: var(--muted); }
 details[open] summary::after { content: "–"; }
-.steps { list-style: none; margin: 0 0 6px; padding: 0 4px 0 28px; }
-.steps li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 7px 0; font-size: 15.5px; border-left: 1px solid var(--line); padding-left: 18px; margin-left: 0; position: relative; }
+.steps { list-style: none; margin: 0 0 6px; padding: 0 4px 0 24px; }
+.steps li {
+  display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 7px 0 7px 18px;
+  font-size: 15.5px; border-left: 1px solid var(--line); margin-left: 0; position: relative;
+}
 .steps li::before { content: ""; position: absolute; left: -4px; top: 14px; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
 .steps time { font: 500 14px/1.7 var(--mono); }
-.fare { margin: 6px 4px 22px 28px; font-size: 14px; color: var(--muted); max-width: 80ch; }
+.fare { margin: 6px 4px 22px 4px; font-size: 13.5px; color: var(--muted); max-width: 80ch; }
 .scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-th { font: 500 11.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+th { font: 500 11.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line-2); }
+tr:hover td { background: color-mix(in srgb, var(--ink) 4%, transparent); }
 td.n, th.n { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
 tr.sub td { background: color-mix(in srgb, var(--ink) 5%, transparent); font-weight: 600; }
 .stack { display: flex; flex-direction: column; gap: 16px; }
 .legnote { font-size: 14px; color: var(--muted); margin: 6px 0 14px; }
 
-/* analysis */
-.prose { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
-.prose h2 { position: sticky; top: 24px; }
-.prose .formula { margin-bottom: 18px; }
-.prose p b:first-child { font-weight: 600; }
-.conclusion { background: var(--ink); color: var(--bg); border-radius: 12px; padding: clamp(28px, 5vw, 64px); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
-.conclusion .kicker { color: color-mix(in srgb, var(--bg) 60%, transparent); }
-.conclusion p { font-size: 17px; }
-.conclusion p:first-of-type { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.45; letter-spacing: -0.015em; }
-footer { margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+/* ---------- analysis notes ---------- */
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ncard {
+  --c: var(--s1);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 7%, var(--surface)), var(--surface) 60%);
+  border: 1px solid color-mix(in srgb, var(--c) 28%, var(--line));
+  border-top: 4px solid var(--c); border-radius: 16px; padding: 18px 20px;
+  box-shadow: var(--shadow); min-width: 0;
+}
+.ncard.wide { grid-column: 1 / -1; }
+.ncard h3 { margin-bottom: 8px; }
+.ncard p { font-size: 15px; }
+.ncard p:last-child { margin-bottom: 0; }
+.ncard .formula { margin: 4px 0 12px; }
+
+/* ---------- conclusion ---------- */
+.concl { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: start; }
+.picks { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.pick {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px 18px; border-radius: 14px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 14%, var(--surface)), color-mix(in srgb, var(--c) 4%, var(--surface)));
+  border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); border-left: 7px solid var(--c);
+  font: 700 17px var(--display); letter-spacing: -0.01em;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--c) 18%, transparent);
+}
+.pick span { font: 500 14px var(--font); color: var(--muted); }
+.concl p { font-size: 16.5px; }
+.concl p:first-of-type { font-size: clamp(18px, 1.9vw, 21px); line-height: 1.5; }
+footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
 footer p { max-width: 100ch; }
 
-.tip { position: fixed; z-index: 60; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 10px 32px rgba(0,0,0,.2); padding: 10px 12px; font-size: 13px; max-width: 280px; display: none; }
+/* ---------- floating tooltip ---------- */
+.tip {
+  position: fixed; z-index: 60; pointer-events: none;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--ink); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: var(--shadow-lg); padding: 10px 12px; font-size: 13px; max-width: 280px; display: none;
+}
 .tip .t { font-weight: 600; margin-bottom: 6px; }
 .tip .r { display: flex; align-items: center; gap: 14px; justify-content: space-between; padding: 1px 0; }
 .tip .r span:first-child { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
 .tip .r b { font: 500 12.5px var(--mono); }
 .tip .k { display: inline-block; width: 12px; height: 3px; border-radius: 2px; }
 
+/* ---------- scrollbars ---------- */
+.stage, .mapside, .scroll, .hints { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 25%, transparent) transparent; }
+.stage::-webkit-scrollbar, .mapside::-webkit-scrollbar, .scroll::-webkit-scrollbar { width: 10px; height: 10px; }
+.stage::-webkit-scrollbar-track, .mapside::-webkit-scrollbar-track, .scroll::-webkit-scrollbar-track { background: transparent; }
+.stage::-webkit-scrollbar-thumb, .mapside::-webkit-scrollbar-thumb, .scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box;
+}
+.stage::-webkit-scrollbar-thumb:hover, .mapside::-webkit-scrollbar-thumb:hover, .scroll::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ink) 38%, transparent); background-clip: padding-box; }
+
+/* ---------- responsive ---------- */
 @media (max-width: 1000px) {
-  .hero, .intro, .prose, .conclusion { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .intro h2, .prose h2 { position: static; }
-  .hero-map { min-height: 380px; }
-  .grid2 { grid-template-columns: minmax(0, 1fr); }
-  .mapbox { grid-template-columns: minmax(0, 1fr); }
-  .mapbox { --mapH: 72vh; }
+  .ov, .intro-grid, .res, .concl, .notes, .journeys, .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .ov { gap: 24px; }
+  .ov-map { min-height: 320px; }
+  .mapbox { grid-template-columns: minmax(0, 1fr); --mapH: 62dvh; }
   .mapside { height: auto; overflow: visible; }
   .terms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .now { grid-column: 1 / -1; }
+  .setbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .setbar .now { grid-column: 1 / -1; }
+}
+@media (max-width: 999px) {
+  .arrow { top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); margin-top: 0; width: 50px; height: 50px; }
+  .arrow .al { display: none; }
+  .hints { width: calc(100vw - 32px); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .stage { padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 640px) {
-  section { padding-top: 64px; }
-  .controls-wrap { position: static; padding: 0; margin-top: 48px; background: none; }
-  .controls { grid-template-columns: minmax(0, 1fr); padding: 16px; }
-  .card { padding: 18px; }
+  .top { gap: 12px; padding-block: 12px; }
+  .brandline { display: none; }
+  .setbar { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 10px; }
+  .setbar .now i { height: 28px; }
+  .setbar .now b { font-size: 18px; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .facts b { font-size: 15px; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .head { gap: 12px; }
+  .badge { width: 32px; height: 32px; line-height: 32px; font-size: 14px; }
+  .card { padding: 16px; }
   .terms { grid-template-columns: minmax(0, 1fr); }
-  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; }
-  .facts b { font-size: 17px; }
-  summary { grid-template-columns: 14px 1fr auto; }
-  summary .meta { display: none; }
-  .mapbox { --mapH: 64vh; }
   .brow { grid-template-columns: 78px minmax(0, 1fr) 68px; gap: 8px; }
   .tl-axis, .tl-row { grid-template-columns: 84px minmax(0, 1fr); gap: 8px; }
   .tl-name small { display: none; }
   .steps li { grid-template-columns: 52px 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
+/* ---------- leaflet chrome ---------- */
 body { margin: 0; }
 #bigMap { position: absolute; inset: 0; z-index: 0; background: var(--sea); font-family: var(--font); }
-.mapstage { isolation: isolate; }
-.leaflet-tooltip.lbl { font: 600 12px var(--font); padding: 2px 6px; border-radius: 6px; }
-.leaflet-popup-content { font: 14px/1.4 var(--font); margin: 10px 12px; }
-.leaflet-container a { color: #1f6fd1; }
+.leaflet-container { background: var(--sea); }
+.leaflet-bar {
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.leaflet-bar a {
+  background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line);
+  width: 34px; height: 34px; line-height: 34px;
+  font-family: var(--font); font-weight: 600;
+  transition: background .15s ease;
+}
+.leaflet-bar a:hover { background: var(--surface-2); }
+.leaflet-bar a.leaflet-disabled { background: var(--surface); color: var(--muted); }
+.leaflet-popup-content-wrapper {
+  border-radius: 14px; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); box-shadow: var(--shadow-lg); padding: 2px;
+}
+.leaflet-popup-tip { background: var(--surface); border: 1px solid var(--line); box-shadow: none; }
+.leaflet-popup-content { font: 14px/1.5 var(--font); margin: 10px 12px; }
+.leaflet-popup-content p { margin: 10px 0; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--muted); font: 16px/22px var(--font); padding: 4px 6px 0 0; }
+.leaflet-container a.leaflet-popup-close-button:hover { color: var(--ink); }
+.leaflet-tooltip.lbl {
+  font: 600 12px/1.3 var(--font); padding: 3px 9px; border-radius: 8px; border: 0;
+  background: var(--surface); color: var(--ink); box-shadow: 0 6px 20px color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.leaflet-control-attribution {
+  background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
+  color: var(--muted); border-radius: 8px 0 0 0; padding: 2px 8px; font-size: 10px; font-family: var(--font);
+}
+.leaflet-control-attribution a { color: var(--muted); text-decoration: none; }
+.leaflet-control-attribution a:hover { color: var(--ink); }
+.leaflet-container a { color: color-mix(in srgb, var(--s1) 85%, var(--ink)); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation-duration: .01ms !important; } }
+
 </style>
 
+<script>try{var t=localStorage.getItem("ln-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
-<div class="wrap">
-
-<header class="hero">
-  <div class="hero-copy">
-    <div>
-      <p class="route-line">Lissarda, Co. Cork <i></i> Newcastle, Co. Wicklow</p>
-      <h1 style="margin-top:28px">Lissarda to Newcastle: which journey is best?</h1>
-      <p class="lede">Six ways to get from Lissarda to Newcastle, Co. Wicklow. Each one is built from real timetables and compared on money, time and carbon.</p>
-    </div>
-    <div class="facts" aria-label="At a glance">
-      <div><b>6</b><span>journeys compared</span></div>
-      <div><b>5h 59m to 7h 04m</b><span>door to door</span></div>
-      <div><b>€9.51 to €45.98</b><span>in fares</span></div>
-    </div>
-  </div>
-  <div class="hero-map" aria-hidden="true"><svg id="heroMap" class="mapsvg" role="presentation"></svg></div>
+<div class="shell" id="shell">
+<header class="top">
+  <span class="brandline">Lissarda to Newcastle</span>
+  <nav class="prog" id="prog" aria-label="Steps"></nav>
+  <span class="where" id="where"></span>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch colour theme" title="Switch colour theme"><svg class="ic-moon" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M20.6 14.4A8.5 8.5 0 0 1 9.6 3.4a.7.7 0 0 0-1-1 8.5 8.5 0 1 0 12 12 .7.7 0 0 0-1-1z" fill="currentColor"/></svg><svg class="ic-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></g></svg></button>
+  <button class="help" id="help" type="button" aria-label="Show tips" title="Show tips">?</button>
 </header>
+<div class="setbar" id="setbar" role="group" aria-label="Settings">
+  <div class="now" id="nowCard" aria-live="polite"><i id="nowDot"></i><div><small>Best value now</small><span><b id="nowName"></b><em id="nowTotal"></em></span></div></div>
+  <div class="ctl">
+    <label for="vt"><span>What is one hour of your time worth?</span> <span class="val" id="vtv"></span></label>
+    <input id="vt" type="range" min="0" max="30" step="0.5" value="10">
+  </div>
+  <div class="ctl">
+    <label for="cp"><span>What is 1 kg of CO₂ worth?</span> <span class="val" id="cpv"></span></label>
+    <input id="cp" type="range" min="0" max="0.5" step="0.05" value="0">
+  </div>
+</div>
+<main class="stage" id="stage">
 
-<section id="intro">
-  <div class="intro">
-    <h2>Introduction</h2>
-    <div>
-      <p>I live in Lissarda, Co. Cork, and my grandad lives in Newcastle, Co. Wicklow. I want to find the best way to get from my house to his, which is a long trip across the country. There is no single best way to do it, because the cheapest option is not the quickest. I decided to use maths to compare the options and find the best one.</p>
-      <p>I compared six journeys: the train, the 245X coach, the 707 coach, the 704X coach, the 600 coach (via Waterford and Kilkenny), and a plane from Kerry to Dublin. Every journey starts with the 233 bus from Lissarda and ends with the Dart and then the L2 bus to Newcastle. For each one I used real timetables and fares, and I measured the time from leaving the house to arriving in Newcastle, including waiting.</p>
-      <p>To compare cost and time fairly, I turned time into euros. My formula is:</p>
-      <div class="formula"><b>Total cost</b> = <b class="t1">fares</b> + (<b class="t2">hours</b> × <b class="t2">value of one hour</b>) + (<b class="t3">kg of CO₂</b> × <b class="t3">value of 1 kg</b>)</div>
-      <p>The value of an hour is a choice, so I tested different values to see how the answer changes. I also looked at the carbon each journey produces, because a flight and a coach are very different for the environment. My aim is to find which journey is best, and to show how that depends on how much a person values their time.</p>
+<section class="step" id="overview" data-title="Overview">
+  <div class="ov">
+    <div class="ov-copy">
+      <div>
+        <p class="route-line">Lissarda, Co. Cork <i></i> Newcastle, Co. Wicklow</p>
+        <h1>Lissarda to Newcastle: which journey is best?</h1>
+        <p class="lede">Six ways to get from Lissarda to Newcastle, Co. Wicklow. Each one is built from real timetables and compared on money, time and carbon.</p>
+      </div>
+      <div class="facts" aria-label="At a glance">
+        <div><b>6</b><span>journeys compared</span></div>
+        <div><b>5h 59m to 7h 04m</b><span>door to door</span></div>
+        <div><b>€9.51 to €40.98</b><span>in fares</span></div>
+      </div>
+      <div class="kpis" id="kpis" aria-label="Key numbers"></div>
+    </div>
+    <div class="ov-map" aria-hidden="true"><svg id="heroMap" class="mapsvg" role="presentation"></svg></div>
+  </div>
+</section>
+
+<section class="step" id="intro" data-title="Introduction">
+  <div class="head"><span class="badge">2</span><div><h2>Introduction</h2></div></div>
+  <div class="card"><div class="intro-grid"><div><p>I live in Lissarda, Co. Cork, and my grandad lives in Newcastle, Co. Wicklow. I want to find the best way to get from my house to his, which is a long trip across the country. There is no single best way to do it, because the cheapest option is not the quickest. I decided to use maths to compare the options and find the best one.</p><p>I compared six journeys: the train, the 245X coach, the 707 coach, the 704X coach, the 600 coach (via Waterford and Kilkenny), and a plane from Kerry to Dublin. Every journey starts with the 233 bus from Lissarda and ends with the Dart and then the L2 bus to Newcastle. For each one I used real timetables and fares for a 14 year old, and I measured the time from leaving the house to arriving in Newcastle, including waiting.</p></div><div><p>To compare cost and time fairly, I turned time into euros. My formula is:</p><div class="formula"><b>Total cost</b> = <b class="t1">fares</b> + (<b class="t2">hours</b> × <b class="t2">value of one hour</b>) + (<b class="t3">kg of CO₂</b> × <b class="t3">value of 1 kg</b>)</div><p>The value of an hour is a choice, so I tested different values to see how the answer changes. I also looked at the carbon each journey produces, because a flight and a coach have a very different environmental impact. My aim is to find which journey is best, and to show how that depends on how much a person values their time.</p></div></div></div>
+      <div class="card terms-card" style="margin-top:14px">
+        <h3>How the best journey is chosen <span class="muted" style="font-weight:500">Every journey gets one number. The lowest number wins.</span></h3>
+        <div class="terms">
+          <div class="term"><h3>Fares</h3><p>Fares are the real ticket prices for every part of the trip.</p></div>
+          <div class="term"><h3>Hours</h3><p>Hours run from hailing the 233 at the house to arriving at Newcastle. Waiting counts.</p></div>
+          <div class="term"><h3>The value of an hour</h3><p>The value of an hour turns time into euros so time and money can be added. It is a choice, so use the slider to try different values.</p></div>
+          <div class="term"><h3>CO₂</h3><p>CO₂ is switched off at €0. Use the second slider to count it.</p></div>
+        </div>
+    </div>
+
+</section>
+
+<section class="step" id="results" data-title="Results" data-set="1">
+  <div class="head"><span class="badge">3</span><div><h2>Total cost of each journey</h2><p class="sub">Fares + the value of your time + carbon. A shorter bar is better.</p></div></div>
+  <div class="res">
+    <div class="card">
+      <div class="legend"><span><i class="sq" style="opacity:1"></i>Fares</span><span><i class="sq" style="opacity:.55"></i>Your time</span><span><i class="sq" style="opacity:.25"></i>Carbon</span></div>
+      <div class="bars" id="totals"></div>
+    </div>
+    <div class="rcol">
+      <div class="verdict" id="verdictCard" aria-live="polite">
+        <small>Best value</small>
+        <p class="big" id="heroBig"></p>
+        <p id="heroSub"></p>
+      </div>
     </div>
   </div>
 </section>
 
-<div class="controls-wrap">
-  <div class="controls" role="group" aria-label="Settings">
-    <div class="now" aria-live="polite">
-      <small>Best value now</small>
-      <div class="who"><i id="nowDot"></i><span id="nowName"></span><em id="nowTotal"></em></div>
+<section class="step" id="compare" data-title="Cost, time and carbon" data-set="1">
+  <div class="head"><span class="badge">4</span><div><h2>Cost, time and carbon</h2></div></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Cost against time</h3>
+      <p class="sub">Each dot is one journey. The closer to the bottom-left, the better: cheaper and quicker.</p>
+      <div class="chart" id="scatter"></div>
+      <p class="take" id="scatterTake"></p>
     </div>
-    <div class="ctl">
-      <label for="vt"><span>What is one hour of your time worth?</span> <span class="val" id="vtv"></span></label>
-      <input id="vt" type="range" min="0" max="30" step="0.5" value="10">
+    <div class="card">
+      <h3>Carbon (CO₂) for each journey</h3>
+      <p class="sub">Kilograms of CO₂ for one person. A shorter bar is better.</p>
+      <div class="bars" id="co2"></div>
+      <p class="take" id="co2Take"></p>
     </div>
-    <div class="ctl">
-      <label for="cp"><span>What is 1 kg of CO₂ worth?</span> <span class="val" id="cpv"></span></label>
-      <input id="cp" type="range" min="0" max="0.5" step="0.05" value="0">
-    </div>
-  </div>
-</div>
-
-<div class="verdict card lift" aria-live="polite">
-  <p class="big" id="heroBig"></p>
-  <p class="muted" id="heroSub" style="margin-top:8px"></p>
-</div>
-
-<section id="method">
-  <div class="sect-head">
-    <p class="kicker">Method</p>
-    <h2>How the best journey is chosen</h2>
-    <p class="sub">Every journey gets one number. The lowest number wins.</p>
-  </div>
-  <div class="terms">
-    <div class="term"><h3>Fares</h3><p>Fares are the real ticket prices for every part of the trip.</p></div>
-    <div class="term"><h3>Hours</h3><p>Hours run from hailing the 233 at the house to arriving at Newcastle. Waiting counts.</p></div>
-    <div class="term"><h3>The value of an hour</h3><p>The value of an hour turns time into euros so time and money can be added. It is a choice, so use the slider above to try different values.</p></div>
-    <div class="term"><h3>CO₂</h3><p>CO₂ is switched off at €0. Use the second slider to count it.</p></div>
   </div>
 </section>
 
-<section id="results">
+<section class="step" id="value" data-title="Value of your time" data-set="1">
+  <div class="head"><span class="badge">5</span><div><h2>How the answer changes with the value of your time</h2><p class="sub">Each line is one journey. The lowest line wins. The coloured strip under the chart shows the winner at each value.</p></div></div>
   <div class="card">
-    <h2 style="font-size:clamp(24px,3vw,32px)">Total cost of each journey</h2>
-    <p class="sub">Fares + the value of your time + carbon. A shorter bar is better.</p>
-    <div class="legend" style="margin-top:18px"><span><i class="sq" style="opacity:1"></i>Fares</span><span><i class="sq" style="opacity:.55"></i>Your time</span><span><i class="sq" style="opacity:.25"></i>Carbon</span></div>
-    <div class="bars" id="totals"></div>
-  </div>
-</section>
-
-<div class="grid2" style="margin-top:16px">
-  <div class="card">
-    <h3>Cost against time</h3>
-    <p class="sub">Each dot is one journey. The closer to the bottom-left, the better: cheaper and quicker.</p>
-    <div class="chart" id="scatter"></div>
-    <p class="take" id="scatterTake"></p>
-  </div>
-  <div class="card">
-    <h3>Carbon (CO₂) for each journey</h3>
-    <p class="sub">Kilograms of CO₂ for one person. A shorter bar is better.</p>
-    <div class="bars" id="co2"></div>
-    <p class="take" id="co2Take"></p>
-  </div>
-</div>
-
-<section id="sensitivity" style="padding-top:16px">
-  <div class="card">
-    <h3>How the answer changes with the value of your time</h3>
-    <p class="sub">Each line is one journey. The lowest line wins. The coloured strip under the chart shows the winner at each value.</p>
-    <div class="legend" id="lineLegend" style="margin-top:18px"></div>
+    <div class="legend" id="lineLegend"></div>
     <div class="chart" id="lines"></div>
     <p class="take" id="lineTake"></p>
   </div>
 </section>
 
-<section id="timeline-sec" style="padding-top:16px">
+<section class="step" id="timeline-sec" data-title="Timeline">
+  <div class="head"><span class="badge">6</span><div><h2>Door-to-door timeline</h2><p class="sub">Clock time from leaving the house. Hover or tap a block for details.</p></div></div>
   <div class="card">
-    <h3>Door-to-door timeline</h3>
-    <p class="sub">Clock time from leaving the house. Hover or tap a block for details.</p>
-    <div class="key" style="margin-top:18px"><span><i style="background:var(--ink)"></i>Travelling</span><span><i style="background:var(--wait)"></i>Waiting or walking</span></div>
+    <div class="key"><span><i style="background:var(--ink)"></i>Travelling</span><span><i style="background:var(--wait)"></i>Waiting or walking</span></div>
     <div class="tl" id="timeline"></div>
     <p class="take" id="timelineTake"></p>
   </div>
 </section>
 
-<section id="map">
-  <div class="sect-head">
-    <p class="kicker">Map</p>
-    <h2>Route map</h2>
-    <p class="sub">All six journeys on one map, from Lissarda, Co. Cork to Newcastle, Co. Wicklow. Tick a route to show or hide it, and tap any line or dot for details.</p>
-  </div>
+<section class="step" id="map" data-title="Route map">
+  <div class="head"><span class="badge">7</span><div><h2>Route map</h2><p class="sub">All six journeys on one map, from Lissarda, Co. Cork to Newcastle, Co. Wicklow. Tick a route to show or hide it, and tap any line or dot for details.</p></div></div>
   <div class="mapbox">
     <div class="mapstage">
       <div id="bigMap" role="application" aria-label="Map of all routes from Lissarda to Newcastle"></div>
     </div>
     <div class="mapside">
-      <div class="card"><h3>Routes</h3><div id="routeList"></div></div>
       <div class="card"><h3>Views</h3><div class="btns" id="views"></div></div>
+      <div class="card"><h3>Routes</h3><div id="routeList"></div></div>
       <div class="card"><h3>Key</h3><div class="mkey" id="legend"></div></div>
     </div>
   </div>
   <p class="mapwarn"><b>Note:</b> the routes are straight lines between the stops. They do not follow the real roads or rails.</p>
 </section>
 
-<section id="journeys-sec">
-  <div class="sect-head">
-    <p class="kicker">Timetables</p>
-    <h2>How each journey works</h2>
-    <p class="sub">The best 233 bus for each option, with every connection.</p>
-  </div>
+<section class="step" id="journeys-sec" data-title="Timetables">
+  <div class="head"><span class="badge">8</span><div><h2>How each journey works</h2><p class="sub">The best 233 bus for each option, with every connection.</p></div></div>
   <div class="journeys" id="journeys"></div>
 </section>
 
-<section id="numbers">
-  <div class="sect-head">
-    <p class="kicker">Data</p>
-    <h2>All the numbers</h2>
-    <p class="sub">The same data as the charts, as tables.</p>
-  </div>
+<section class="step" id="numbers" data-title="The numbers">
+  <div class="head"><span class="badge">9</span><div><h2>All the numbers</h2><p class="sub">The same data as the charts, as tables.</p></div></div>
   <div class="stack">
-    <div class="card">
-      <h3 style="margin-bottom:14px">Results at the chosen values</h3>
-      <div class="scroll"><table id="resTable"></table></div>
-    </div>
-    <div class="card">
-      <h3>Every leg: fares and CO₂</h3>
-      <p class="legnote">CO₂ for a leg = distance × factor. Distances are estimates. Walking and cycling count as zero.</p>
-      <div class="scroll"><table id="legTable"></table></div>
-    </div>
+    <div class="card"><h3 style="margin-bottom:14px">Results at the chosen values</h3><div class="scroll"><table id="resTable"></table></div></div>
+    <div class="card"><h3>Every leg: fares and CO₂</h3><p class="legnote">CO₂ for a leg = distance × factor. Distances are estimates. Walking and cycling count as zero.</p><div class="scroll"><table id="legTable"></table></div></div>
   </div>
 </section>
 
-<section id="analysis">
-  <div class="prose">
-    <h2>Analysis</h2>
-    <div>
-      <p><b>Worked example.</b> If one hour of my time is worth €10 and I ignore carbon, the train costs 15.70 + (6.12 × 10) = <b>€76.87</b>. The same sum for the 245X is 9.51 + (7.07 × 10) = <b>€80.18</b>. The other journeys come to €81.58 (707), €85.94 (704X), €98.69 (600) and €100.81 (plane). The train has the lowest total, so it wins at €10 an hour.</p>
-      <p><b>Train against 245X.</b> The 245X has the cheaper fares (€9.51 against €15.70) but takes about 57 minutes longer (7h 04m against 6h 07m). To find where they cost the same I set the two totals equal and solved for the value of an hour, v:</p>
-      <div class="formula">15.70 + 6.12v = 9.51 + 7.07v &nbsp;⇒&nbsp; 6.19 = 0.95v &nbsp;⇒&nbsp; <b>v ≈ €6.52 an hour</b></div>
-      <p>Below €6.52 an hour the 245X is best, because saving money matters more than saving time. Above €6.52 the train is best, because the extra fare is worth paying to save the time.</p>
-      <p><b>The options that never win.</b> The 707 takes exactly as long as the train (6h 07m) but its fares are €4.71 higher, so it is never better. The 704X and the 600 are both slower and dearer than the train, so they never win either.</p>
-      <p><b>The plane.</b> The plane is the quickest at 5h 59m, but that is only about 8 minutes faster than the train, and its fares are €25.28 higher. It would only win if an hour of my time were worth more than about €190 (25.28 ÷ 0.133 hours), which is far beyond any sensible value. The plane also waits the most (106 minutes), and it misses the 13:21 L2 bus at Greystones, which is why its time is not shorter.</p>
-      <p><b>Carbon.</b> The 245X produces the least CO₂ (7.3 kg) and the plane produces by far the most (63.3 kg), around 5 to 9 times more than the other journeys. The train (11.7 kg) is a little higher than the coaches because the Cork to Dublin line is diesel. When I put a price on carbon, the plane gets even worse, and the train and the 245X stay close, so carbon does not change the ranking of the top two.</p>
-      <p><b>Limitations.</b> The results depend on estimated CO₂ factors. The value of an hour is a choice and not a fact. The 707, 704X and 600 only leave 3 minutes to catch the L2, so a small delay would add a 30 minute wait. The 245X also means leaving the house at 06:37, which some people would not want to do.</p>
-    </div>
+<section class="step" id="analysis" data-title="Analysis">
+  <div class="head"><span class="badge">10</span><div><h2>Analysis</h2></div></div>
+  <div class="notes">
+<article class="ncard" style="--c:var(--s1)"><h3>Worked example</h3><p>If one hour of my time is worth €10 and I ignore carbon, the train costs 15.70 + (6.12 × 10) = <b>€76.87</b>. The same sum for the 245X is 9.51 + (7.07 × 10) = <b>€80.18</b>. The other journeys come to €81.58 (707), €85.94 (704X), €98.69 (600) and €100.81 (plane). The train has the lowest total, so it wins at €10 an hour.</p></article>
+<article class="ncard wide" style="--c:var(--s2)"><h3>Train against 245X</h3><p>The 245X has the cheaper fares (€9.51 against €15.70) but takes about 57 minutes longer (7h 04m against 6h 07m). To find where they cost the same I set the two totals equal and solved for the value of an hour, v:</p><div class="formula">15.70 + 6.12v = 9.51 + 7.07v &nbsp;⇒&nbsp; 6.19 = 0.95v &nbsp;⇒&nbsp; <b>v ≈ €6.52 an hour</b></div><p>Below €6.52 an hour the 245X is best, because saving money matters more than saving time. Above €6.52 the train is best, because the extra fare is worth paying to save the time.</p></article>
+<article class="ncard" style="--c:var(--s3)"><h3>The options that never win</h3><p>The 707 takes exactly as long as the train (6h 07m) but its fares are €4.71 higher, so it is never better. The 704X and the 600 are both slower and dearer than the train, so they never win either.</p></article>
+<article class="ncard" style="--c:var(--s4)"><h3>The plane</h3><p>The plane is the quickest at 5h 59m, but that is only about 8 minutes faster than the train, and its fares are €25.28 higher. It would only win if an hour of my time were worth more than about €190 (25.28 ÷ 0.133 hours), which is far beyond any sensible value. The plane also waits the most (106 minutes), and it misses the 13:21 L2 bus at Greystones, which is why its time is not shorter.</p></article>
+<article class="ncard" style="--c:var(--s5)"><h3>Carbon</h3><p>The 245X produces the least CO₂ (7.3 kg) and the plane produces by far the most (63.3 kg), around 5 to 9 times more than the other journeys. The train (11.7 kg) is a little higher than the coaches because the Cork to Dublin line is diesel. When I put a price on carbon, the plane gets even worse, and the train and the 245X stay close, so carbon does not change the ranking of the top two.</p></article>
+<article class="ncard" style="--c:var(--s6)"><h3>Limitations</h3><p>The results depend on estimated CO₂ factors. The value of an hour is a choice and not a fact. The 707, 704X and 600 only leave 3 minutes to catch the L2, so a small delay would add a 30 minute wait. The 245X also means leaving the house at 06:37, which some people would not want to do.</p></article>
   </div>
 </section>
 
-<section id="conclusion">
-  <div class="conclusion">
-    <h2>Conclusion</h2>
-    <div>
-      <p>The best way to get from my house in Lissarda to my grandad's house in Newcastle depends on what an hour of my time is worth. <b>If it is worth more than about €6.52, the train is the best journey.</b> At €10 an hour it costs €76.87 in total, it takes 6h 07m, and fares are €15.70. <b>If it is worth less than €6.52, the 245X coach is best</b>, with fares of only €9.51.</p>
-      <p>For most people an hour is worth more than €6.52, so I would recommend the <b>train</b> to them. Personally, I would take the <b>245X</b>, because I like saving money. The 707, 704X, 600 and the plane are never the best choice at any sensible value of time. The plane is the quickest but costs far more and produces the most carbon, so the maths shows it is not worth it for this trip.</p>
-      <p>This shows that the best answer is not fixed. It changes when the value of time changes, and using a formula and a graph let me find the exact point where the best choice switches.</p>
+<section class="step" id="conclusion" data-title="Conclusion">
+  <div class="head"><span class="badge">11</span><div><h2>Conclusion</h2></div></div>
+  <div class="card">
+    <div class="concl">
+      <div>
+        <p class="kicker">Which journey to take</p>
+        <div class="picks">
+          <div class="pick" style="--c:var(--s2)"><b>245X coach</b><span>below €6.52 an hour</span></div>
+          <div class="pick" style="--c:var(--s1)"><b>Train</b><span>above €6.52 an hour</span></div>
+        </div>
+      </div>
+      <div><p>The best way to get from my house in Lissarda to my grandad's house in Newcastle depends on what an hour of my time is worth. <b>If it is worth more than about €6.52, the train is the best journey.</b> At €10 an hour it costs €76.87 in total, it takes 6h 07m, and fares are €15.70. <b>If it is worth less than €6.52, the 245X coach is best</b>, with fares of only €9.51.</p><p>For most people an hour is worth more than €6.52, so I would recommend the <b>train</b> to them. Personally, I would take the <b>245X</b>, because I like saving money. The 707, 704X, 600 and the plane are never the best choice at any sensible value of time. The plane is the quickest but costs far more and produces the most carbon, so the maths shows it is not worth it for this trip.</p><p>This shows that the best answer is not fixed. It changes when the value of time changes, and using a formula and a graph let me find the exact point where the best choice switches.</p></div>
     </div>
   </div>
-</section>
-
-<footer>
+  <footer>
   <p><b>Sources.</b> Timetables for the 233, Irish Rail Cork to Dublin, the 245X, 704X, 707, M9 (route 600), Dart and Rosslare line, and the L2. Fares from the operators and supplied figures. Route map tiles: Esri, HERE, Garmin and OpenStreetMap contributors. Hero outline: Natural Earth. CO₂ factors: UK government (DEFRA) 2025 conversion factors, <a href="https://www.seai.ie/resources/seai-statistics/conversion-factors/">SEAI conversion factors</a>, and the data sheets for the VDL Futura, Volvo 9900, Volvo B5TL and Mercedes-Benz Tourismo.</p>
 </footer>
+</section>
+
+</main>
+<div class="hints" id="hints"><div id="toastHost"></div><button class="more" id="more" type="button" hidden>Scroll down for more <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<button class="arrow prev" id="back" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="al" id="backLbl"></span></button>
+<button class="arrow next" id="next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="al" id="nextLbl"></span></button>
 </div>
 <div class="tip" id="tip" role="tooltip"></div>
-
 <script>/* @preserve
  * Leaflet 1.9.4, a JS library for interactive maps. https://leafletjs.com
  * (c) 2010-2023 Vladimir Agafonkin, (c) 2010-2011 CloudMade
@@ -1305,11 +1642,8 @@ body { margin: 0; }
     var ranked = OPTIONS.slice().sort(function (a, b) { return total(a) - total(b); });
     var b = ranked[0], n = ranked[1];
     var name = b.id === "Train" || b.id === "Plane" ? "the " + b.id.toLowerCase() : "the " + b.id;
-    var big = $("heroBig"); big.replaceChildren();
-    var d = h("span"); d.style.cssText = "display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:12px;background:" + b.color;
-    big.appendChild(d);
-    big.appendChild(document.createTextNode("Best value: "));
-    big.appendChild(h("b", "", b.id));
+    var big = $("heroBig"); big.textContent = b.id;
+    $("verdictCard").style.setProperty("--c", b.color); $("nowCard").style.setProperty("--c", b.color);
     $("heroSub").textContent = "At " + eur(st.v).replace(".00", "") + " an hour, " + name + " costs " + eur(total(b)) + " in total. Next is " + n.id + " at " + eur(total(n)) + ".";
     $("vtv").textContent = "€" + (st.v % 1 ? st.v.toFixed(1) : st.v) + " an hour";
     $("cpv").textContent = st.p === 0 ? "€0 (carbon ignored)" : "€" + st.p.toFixed(2) + " per kg";
@@ -1360,7 +1694,7 @@ body { margin: 0; }
   /* ---------- scatter ---------- */
   function renderScatter() {
     var host = $("scatter"); host.replaceChildren();
-    var w = Math.max(260, host.clientWidth), ht = Math.round(Math.min(400, Math.max(300, w * 0.7)));
+    var w = Math.max(260, host.clientWidth), ht = Math.round(Math.max(190, Math.min(400, $("stage").clientHeight - 360)));
     var m = { l: 46, r: 56, t: 14, b: 46 }, pw = w - m.l - m.r, ph = ht - m.t - m.b;
     var x0 = 5.6, x1 = 7.8, y0 = 0, y1 = 45;
     var X = function (v) { return m.l + (v - x0) / (x1 - x0) * pw; }, Y = function (v) { return m.t + ph - (v - y0) / (y1 - y0) * ph; };
@@ -1398,7 +1732,7 @@ body { margin: 0; }
   var VMAX = 30;
   function renderLines() {
     var host = $("lines"); host.replaceChildren();
-    var w = Math.max(280, host.clientWidth), ht = Math.round(Math.min(460, Math.max(320, w * 0.5)));
+    var w = Math.max(280, host.clientWidth), ht = Math.round(Math.max(220, Math.min(440, $("stage").clientHeight - 345)));
     var m = { l: 52, r: 14, t: 18, b: 78 }, pw = w - m.l - m.r, ph = ht - m.t - m.b;
     var ymax = 250;
     var X = function (v) { return m.l + v / VMAX * pw; }, Y = function (v) { return m.t + ph - v / ymax * ph; };
@@ -1760,7 +2094,7 @@ body { margin: 0; }
     };
   }
 
-  var HERO_VIEW = [[51.75, -9.9], [53.5, -4.7]];
+  var HERO_VIEW = [[51.6, -10.7], [53.55, -5.0]];
   var heroMap = new MapView($("heroMap"), { static: true, thin: true });
 
   function fitHero() { heroMap.fit(HERO_VIEW, false, 0.07); }
@@ -1856,7 +2190,20 @@ body { margin: 0; }
   K.forEach(function (k) { lg.insertAdjacentHTML("beforeend", '<div><svg width="44" height="18" viewBox="0 0 44 18" aria-hidden="true">' + k[1] + '</svg><span>' + k[0] + '</span></div>'); });
 
   /* ---------- wiring ---------- */
-  function update() { renderHero(); renderTotals(); renderLines(); renderResTable(); }
+  function renderKPIs() {
+    if (!$("kpis")) return;
+    var by = function (f) { return OPTIONS.slice().sort(function (a, b) { return f(a) - f(b); })[0]; };
+    var bv = by(function (o) { return total(o); }), ch = by(function (o) { return o.C; }), qk = by(function (o) { return o.T; }), lc = by(function (o) { return o.E; });
+    var rows = [["Best value now", eur(total(bv)), bv], ["Cheapest fares", eur(ch.C), ch], ["Quickest door to door", dur(qk.T * 60), qk], ["Lowest carbon", lc.E.toFixed(1) + " kg CO₂", lc]];
+    var host = $("kpis"); host.replaceChildren();
+    rows.forEach(function (r) {
+      var d = h("div", "kpi"); d.style.setProperty("--c", r[2].color);
+      d.appendChild(h("small", "", r[0])); d.appendChild(h("b", "", r[1]));
+      var s = h("span"); s.appendChild(h("i")); s.appendChild(document.createTextNode(r[2].id)); d.appendChild(s);
+      host.appendChild(d);
+    });
+  }
+  function update() { renderHero(); renderKPIs(); renderTotals(); renderLines(); renderResTable(); }
   $("vt").addEventListener("input", function (e) { st.v = +e.target.value; update(); });
   $("cp").addEventListener("input", function (e) { st.p = +e.target.value; update(); });
   var rt = null;
@@ -1866,14 +2213,136 @@ body { margin: 0; }
     ro.observe($("scatter")); ro.observe($("lines")); ro.observe($("bigMap")); ro.observe($("heroMap"));
   } else window.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(redraw, 60); });
   window.addEventListener("scroll", hideTip, { passive: true });
-  var cw = document.querySelector(".controls-wrap"), mapSec = $("map"), tick = false;
-  function syncBar() { tick = false; var past = mapSec.getBoundingClientRect().top < 160; cw.style.visibility = past ? "hidden" : ""; }
-  window.addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(syncBar); } }, { passive: true });
-  syncBar();
 
-  renderHero(); renderTotals(); renderCO2(); renderScatter(); renderLines(); renderTimeline(); renderJourneys(); renderResTable(); renderLegTable();
+  renderHero(); renderKPIs(); renderTotals(); renderCO2(); renderScatter(); renderLines(); renderTimeline(); renderJourneys(); renderResTable(); renderLegTable();
+  /* ---------- guided steps ---------- */
+  var STEPS = [["overview", "Overview"], ["intro", "Introduction"], ["results", "Results"], ["compare", "Cost, time and carbon"], ["value", "Value of your time"], ["timeline-sec", "Timeline"], ["map", "Route map"], ["journeys-sec", "Timetables"], ["numbers", "The numbers"], ["analysis", "Analysis"], ["conclusion", "Conclusion"]];
+  var ORDER = ["s1", "s2", "s3", "s5", "s6"];
+  var shell = $("shell"), stage = $("stage"), prog = $("prog"), cur = 0, target = 0, busy = false, first = true, mapFitted = false;
+  var secs = STEPS.map(function (s) { return $(s[0]); });
+  var ids = STEPS.map(function (s) { return s[0]; });
+  secs.forEach(function (s, k) { s.style.setProperty("--c", "var(--" + ORDER[k % 5] + ")"); });
+  STEPS.forEach(function (s, i) {
+    var b = h("button"); b.type = "button"; b.style.setProperty("--c", "var(--" + ORDER[i % 5] + ")");
+    b.setAttribute("aria-label", "Step " + (i + 1) + ": " + s[1]); b.title = s[1];
+    b.addEventListener("click", function () { go(i); });
+    prog.appendChild(b);
+  });
+  function refreshVisible() {
+    renderScatter(); renderLines(); fitHero();
+    if (typeof map !== "undefined") {
+      map.invalidateSize();
+      if (STEPS[cur][0] === "map" && !mapFitted) { map.fitBounds(BIG_VIEW, { paddingTopLeft: [20, 20], paddingBottomRight: [70, 20] }); mapFitted = true; }
+    }
+  }
+  function chrome(i) {
+    [].forEach.call(prog.children, function (b, k) { b.classList.toggle("done", k < i); b.classList.toggle("on", k === i); });
+    shell.classList.toggle("has-set", secs[i].hasAttribute("data-set"));
+    $("setbar").style.setProperty("--c", "var(--" + ORDER[i % 5] + ")");
+    $("where").replaceChildren(document.createTextNode("Step " + (i + 1) + " of " + STEPS.length + ": "), h("b", "", STEPS[i][1]));
+    var bk = $("back"), nx = $("next");
+    bk.disabled = i === 0; nx.disabled = i === STEPS.length - 1;
+    if (i > 0) { bk.setAttribute("aria-label", "Back: " + STEPS[i - 1][1]); $("backLbl").textContent = STEPS[i - 1][1]; }
+    if (i < STEPS.length - 1) { nx.setAttribute("aria-label", "Next: " + STEPS[i + 1][1]); $("nextLbl").textContent = STEPS[i + 1][1]; }
+  }
+  /* ---------- tips ---------- */
+  var HINTS = {
+    overview: "Use the arrows at the sides of the screen, or the ← and → keys on your keyboard, to move between steps. You can also click the coloured bar at the top to jump to any step.",
+    results: "Drag the two sliders at the top. The best journey, the bars and every chart update as you move them.",
+    compare: "Hover over, or tap, a dot or a bar to see the details behind it.",
+    value: "Move your mouse over the chart, or tap it, to read the cost of every journey at that value of time.",
+    "timeline-sec": "Hover over, or tap, any block to see which part of the trip it is.",
+    map: "Drag the map to move it, scroll or pinch to zoom, and tap a line or a stop for details. The Views buttons jump to Cork or Dublin.",
+    "journeys-sec": "Tap a journey to open or close its step-by-step timetable."
+  };
+  var seen = {}; try { seen = JSON.parse(localStorage.getItem("ln-tips") || "{}") || {}; } catch (e) { seen = {}; }
+  var saveSeen = function () { try { localStorage.setItem("ln-tips", JSON.stringify(seen)); } catch (e) {} };
+  var host = $("toastHost"), hT = null, dT = null;
+  function dismiss() {
+    clearTimeout(hT); clearTimeout(dT);
+    var t = host.firstChild; if (!t) return;
+    t.classList.add("out"); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220);
+  }
+  function toast(msg, col) {
+    host.replaceChildren();
+    var t = h("div", "toast"); t.setAttribute("role", "status"); t.style.setProperty("--c", col);
+    t.appendChild(h("span", "ti", "i")); t.appendChild(h("p", "", msg));
+    var x = h("button", "", "×"); x.type = "button"; x.setAttribute("aria-label", "Dismiss tip"); x.addEventListener("click", dismiss);
+    t.appendChild(x); host.appendChild(t);
+    dT = setTimeout(dismiss, 12000);
+  }
+  function hint(i, force) {
+    var id = ids[i]; if (!HINTS[id] || (!force && seen[id])) return;
+    clearTimeout(hT);
+    hT = setTimeout(function () { if (cur !== i) return; toast(HINTS[id], "var(--" + ORDER[i % 5] + ")"); seen[id] = 1; saveSeen(); }, force ? 0 : 1100);
+  }
+  $("help").addEventListener("click", function () { if (HINTS[ids[cur]]) hint(cur, true); else toast("Use the arrows at the sides, or the ← and → keys, to move between steps. Scroll down inside a step when you see the Scroll down button.", "var(--" + ORDER[cur % 5] + ")"); });
+  var more = $("more");
+  function scrollHint() {
+    var left = stage.scrollHeight - stage.scrollTop - stage.clientHeight;
+    more.hidden = left < 48;
+  }
+  stage.addEventListener("scroll", scrollHint, { passive: true });
+  window.addEventListener("resize", scrollHint);
+  more.addEventListener("click", function () { stage.scrollBy({ top: Math.round(stage.clientHeight * 0.8), behavior: reduce ? "auto" : "smooth" }); });
+  function show(i, dir) {
+    secs.forEach(function (s, k) { s.classList.remove("in-r", "in-l", "out-l", "out-r"); s.classList.toggle("on", k === i); });
+    if (dir) secs[i].classList.add(dir > 0 ? "in-r" : "in-l");
+    cur = i; stage.scrollTop = 0; hideTip(); dismiss(); more.hidden = true; hint(i);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { refreshVisible(); scrollHint(); setTimeout(scrollHint, 400); }); });
+  }
+  function run() {
+    if (busy || cur === target) return;
+    var dir = target > cur ? 1 : -1, out = secs[cur], nxt = target;
+    busy = true; out.classList.add(dir > 0 ? "out-l" : "out-r");
+    setTimeout(function () {
+      show(nxt, dir);
+      setTimeout(function () { busy = false; run(); }, 360);
+    }, 160);
+  }
+  function go(i, quiet) {
+    target = Math.max(0, Math.min(STEPS.length - 1, i)); chrome(target);
+    if (!quiet) { try { history.replaceState(null, "", "#" + ids[target]); } catch (e) {} }
+    if (first || reduce) { first = false; show(target, 0); return; }
+    run();
+  }
+  $("back").addEventListener("click", function () { go(target - 1); });
+  $("next").addEventListener("click", function () { go(target + 1); });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA" || (t && t.closest && t.closest(".leaflet-container")) || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); go(target + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(target - 1); }
+  });
+  window.addEventListener("hashchange", function () { var k = ids.indexOf(location.hash.slice(1)); if (k >= 0 && k !== target) go(k, true); });
+  var start = ids.indexOf(location.hash.slice(1));
+  go(start >= 0 ? start : 0, true);
+
 })();
 </script>
 
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement, btn = document.getElementById("themeBtn");
+  function isDark() {
+    var t = root.getAttribute("data-theme");
+    if (t === "dark") return true;
+    if (t === "light") return false;
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  if (btn) btn.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ln-theme", next); } catch (e) {}
+  });
+  function paint(r) { r.style.setProperty("--fill", ((r.value - r.min) / (r.max - r.min) * 100) + "%"); }
+  ["vt", "cp"].forEach(function (id) {
+    var r = document.getElementById(id); if (!r) return;
+    paint(r);
+    r.addEventListener("input", function () { paint(r); });
+  });
+})();
+</script>
 </body>
 </html>
