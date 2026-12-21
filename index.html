@@ -789,11 +789,6 @@ a:hover { text-decoration-color: currentColor; }
   font: 700 15px/1 var(--display); letter-spacing: -0.01em; white-space: nowrap;
   display: inline-flex; align-items: center; gap: 10px;
 }
-.brandline::before {
-  content: ""; width: 12px; height: 12px; border-radius: 4px; flex: none;
-  background: var(--grad);
-  box-shadow: 0 0 14px color-mix(in srgb, var(--s1) 55%, transparent);
-}
 .prog { display: flex; gap: 5px; flex: 1; min-width: 0; }
 .prog button {
   flex: 1; height: 8px; padding: 0; border: 0; border-radius: 99px; cursor: pointer;
@@ -1389,7 +1384,7 @@ body { margin: 0; }
 
 <section class="step" id="intro" data-title="Introduction">
   <div class="head"><span class="badge">2</span><div><h2>Introduction</h2></div></div>
-  <div class="card"><div class="intro-grid"><div><p>I live in Lissarda, Co. Cork, and my grandad lives in Newcastle, Co. Wicklow. I want to find the best way to get from my house to his, which is a long trip across the country. There is no single best way to do it, because the cheapest option is not the quickest. I decided to use maths to compare the options and find the best one.</p><p>I compared six journeys: the train, the 245X coach, the 707 coach, the 704X coach, the 600 coach (via Waterford and Kilkenny), and a plane from Kerry to Dublin. Every journey starts with the 233 bus from Lissarda and ends with the Dart and then the L2 bus to Newcastle. For each one I used real timetables and fares for a 14 year old, and I measured the time from leaving the house to arriving in Newcastle, including waiting.</p></div><div><p>To compare cost and time fairly, I turned time into euros. My formula is:</p><div class="formula"><b>Total cost</b> = <b class="t1">fares</b> + (<b class="t2">hours</b> × <b class="t2">value of one hour</b>) + (<b class="t3">kg of CO₂</b> × <b class="t3">value of 1 kg</b>)</div><p>The value of an hour is a choice, so I tested different values to see how the answer changes. I also looked at the carbon each journey produces, because a flight and a coach have a very different environmental impact. My aim is to find which journey is best, and to show how that depends on how much a person values their time.</p></div></div></div>
+  <div class="card"><div class="intro-grid"><div><p>I live in Lissarda, Co. Cork, and my grandad lives in Newcastle, Co. Wicklow. I want to find the best way to get from my house to his, which is a long trip across the country. There is no single best way to do it, because the cheapest option is not the quickest. I decided to use maths to compare the options and find the best one.</p><p>I compared six journeys: the train, the 245X bus, the 707 coach, the 704X coach, the 600 coach (via Waterford and Kilkenny), and a plane from Kerry to Dublin. Every journey starts with the 233 bus from Lissarda and ends with the Dart and then the L2 bus to Newcastle. For each one I used real timetables and fares for a 14 year old, and I measured the time from leaving the house to arriving in Newcastle, including waiting.</p></div><div><p>To compare cost and time fairly, I turned time into euros. My formula is:</p><div class="formula"><b>Total cost</b> = <b class="t1">fares</b> + (<b class="t2">hours</b> × <b class="t2">value of one hour</b>) + (<b class="t3">kg of CO₂</b> × <b class="t3">value of 1 kg</b>)</div><p>The value of an hour is a choice, so I tested different values to see how the answer changes. I also looked at the carbon each journey produces, because a flight and a coach have a very different environmental impact. My aim is to find which journey is best, and to show how that depends on how much a person values their time.</p></div></div></div>
       <div class="card terms-card" style="margin-top:14px">
         <h3>How the best journey is chosen <span class="muted" style="font-weight:500">Every journey gets one number. The lowest number wins.</span></h3>
         <div class="terms">
@@ -1502,11 +1497,11 @@ body { margin: 0; }
       <div>
         <p class="kicker">Which journey to take</p>
         <div class="picks">
-          <div class="pick" style="--c:var(--s2)"><b>245X coach</b><span>below €6.52 an hour</span></div>
+          <div class="pick" style="--c:var(--s2)"><b>245X bus</b><span>below €6.52 an hour</span></div>
           <div class="pick" style="--c:var(--s1)"><b>Train</b><span>above €6.52 an hour</span></div>
         </div>
       </div>
-      <div><p>The best way to get from my house in Lissarda to my grandad's house in Newcastle depends on what an hour of my time is worth. <b>If it is worth more than about €6.52, the train is the best journey.</b> At €10 an hour it costs €76.87 in total, it takes 6h 07m, and fares are €15.70. <b>If it is worth less than €6.52, the 245X coach is best</b>, with fares of only €9.51.</p><p>For most people an hour is worth more than €6.52, so I would recommend the <b>train</b> to them. Personally, I would take the <b>245X</b>, because I like saving money. The 707, 704X, 600 and the plane are never the best choice at any sensible value of time. The plane is the quickest but costs far more and produces the most carbon, so the maths shows it is not worth it for this trip.</p><p>This shows that the best answer is not fixed. It changes when the value of time changes, and using a formula and a graph let me find the exact point where the best choice switches.</p></div>
+      <div><p>The best way to get from my house in Lissarda to my grandad's house in Newcastle depends on what an hour of my time is worth. <b>If it is worth more than about €6.52, the train is the best journey.</b> At €10 an hour it costs €76.87 in total, it takes 6h 07m, and fares are €15.70. <b>If it is worth less than €6.52, the 245X bus is best</b>, with fares of only €9.51.</p><p>For most people an hour is worth more than €6.52, so I would recommend the <b>train</b> to them. Personally, I would take the <b>245X</b>, because I like saving money. The 707, 704X, 600 and the plane are never the best choice at any sensible value of time. The plane is the quickest but costs far more and produces the most carbon, so the maths shows it is not worth it for this trip.</p><p>This shows that the best answer is not fixed. It changes when the value of time changes, and using a formula and a graph let me find the exact point where the best choice switches.</p></div>
     </div>
   </div>
   <footer>
@@ -1543,7 +1538,7 @@ body { margin: 0; }
     ["Train", "Connolly to Greystones", "Diesel commuter train", 0, 29, 0.03546],
     ["Train", "Greystones to Newcastle", "Double-deck bus, Volvo B5TL Gemini 3 (L2)", 0.65, 12, 0.0375],
     ["245X", "233 Lissarda to Cork", "Coach, VDL Futura FHD2", 2.66, 30, 0.02424],
-    ["245X", "Cork to Eden Quay", "Double-deck coach, VDL Futura FDD2", 4.9, 250, 0.02123],
+    ["245X", "Cork to Eden Quay", "Double-deck bus, VDL Futura FDD2", 4.9, 250, 0.02123],
     ["245X", "Tara Street to Greystones", "Dart", 1.95, 29, 0.0286],
     ["245X", "Greystones to Newcastle", "Double-deck bus, Volvo B5TL Gemini 3 (L2)", 0, 12, 0.0375],
     ["707", "233 Lissarda to Cork", "Coach, VDL Futura FHD2", 2.66, 30, 0.02424],
@@ -1573,8 +1568,8 @@ body { margin: 0; }
       steps: [["09:12","Hail the 233 at the house"],["10:05","Arrive at Cork Bus Station"],["10:25","Train from Kent Station (TFI bike from the bus station)"],["12:58","Arrive at Heuston"],["13:07","Luas to Connolly, arriving 13:23"],["13:28","Train to Greystones, arriving 14:27"],["14:58","L2 bus to Newcastle"],["15:19","Arrive at Newcastle"]] },
     { id: "245X", slot: 2, from: "06:37", to: "13:41",
       fares: "233 €2.66 + 245X €4.90 + Dart and L2 €1.95.",
-      segs: [["06:37","07:27","m","233 bus to Cork"],["07:27","08:00","w","Wait for the 245X"],["08:00","11:44","m","245X coach to Eden Quay"],["11:44","11:54","w","Walk to Tara Street"],["11:54","12:55","m","Dart to Greystones"],["12:55","13:21","w","Wait for the L2 at Greystones"],["13:21","13:41","m","L2 to Newcastle"]],
-      steps: [["06:37","Hail the 233 at the house"],["07:27","Arrive at Cork Bus Station"],["08:00","245X coach from Parnell Place"],["11:44","Arrive at Eden Quay, walk to Tara Street"],["11:54","Dart to Greystones, arriving 12:55"],["13:21","L2 bus to Newcastle"],["13:41","Arrive at Newcastle"]] },
+      segs: [["06:37","07:27","m","233 bus to Cork"],["07:27","08:00","w","Wait for the 245X"],["08:00","11:44","m","245X bus to Eden Quay"],["11:44","11:54","w","Walk to Tara Street"],["11:54","12:55","m","Dart to Greystones"],["12:55","13:21","w","Wait for the L2 at Greystones"],["13:21","13:41","m","L2 to Newcastle"]],
+      steps: [["06:37","Hail the 233 at the house"],["07:27","Arrive at Cork Bus Station"],["08:00","245X bus from Parnell Place"],["11:44","Arrive at Eden Quay, walk to Tara Street"],["11:54","Dart to Greystones, arriving 12:55"],["13:21","L2 bus to Newcastle"],["13:41","Arrive at Newcastle"]] },
     { id: "707", slot: 3, from: "09:12", to: "15:19",
       fares: "233 €2.66 + 707 €15.80 + Dart and L2 €1.95.",
       segs: [["09:12","10:05","m","233 bus to Cork"],["10:05","10:30","w","TFI bike to Lower Glanmire Road and wait"],["10:30","13:30","m","707 coach to Bachelors Walk"],["13:30","13:54","w","Walk to Tara Street and wait"],["13:54","14:55","m","Dart to Greystones"],["14:55","14:58","w","Only 3 minutes to catch the L2"],["14:58","15:19","m","L2 to Newcastle"]],
@@ -1911,7 +1906,7 @@ body { margin: 0; }
     { r:"Train", mode:"rail", name:"Train from Cork Kent to Dublin Heuston", pts:[P.kent,P.mallow,P.charleville,P.limJn,P.thurles,P.portlaoise,P.kildare,P.heuston] },
     { r:"Train", mode:"luas", name:"Luas Red Line from Heuston to Connolly", pts:[P.heuston,P.fourCourts,P.abbeySt,P.busaras,P.connolly] },
     { r:"Train", mode:"rail", name:"Train from Connolly towards Greystones", pts:[P.connolly,P.tara] },
-    { r:"245X", mode:"bus", name:"245X coach from Cork to Eden Quay", w:11, pts:[P.corkBus,P.fermoy,P.cahir,P.cashel,P.portlaoise,P.naas,P.newlands,P.heuston,P.eden] },
+    { r:"245X", mode:"bus", name:"245X bus from Cork to Eden Quay", w:11, pts:[P.corkBus,P.fermoy,P.cahir,P.cashel,P.portlaoise,P.naas,P.newlands,P.heuston,P.eden] },
     { r:"245X", mode:"walk", name:"Walk from Eden Quay to Tara Street", pts:[P.eden,P.tara] },
     { r:"707", mode:"walk", name:"TFI bike to Lower Glanmire Road", pts:[P.corkBus,P.lgr] },
     { r:"707", mode:"bus", name:"707 coach from Cork to Bachelors Walk", w:7.5, pts:[P.lgr,P.fermoy,P.cahir,P.cashel,P.portlaoise,P.naas,P.newlands,P.heuston,P.bachelors] },
@@ -1953,7 +1948,7 @@ body { margin: 0; }
   var TOWNS = [["Galway",[53.2707,-9.0568]],["Limerick",[52.6638,-8.6267]],["Wexford",[52.3342,-6.4575]],["Tralee",[52.2713,-9.6999]]];
   var ROUTES = [
     { id:"Train", name:"Train", sub:"233, train, Luas, train, L2" },
-    { id:"245X", name:"245X coach", sub:"233, coach, Dart, L2" },
+    { id:"245X", name:"245X bus", sub:"233, coach, Dart, L2" },
     { id:"707", name:"707 coach", sub:"233, bike, coach, Dart, L2" },
     { id:"704X", name:"704X coach", sub:"233, bike, coach, Dart, L2" },
     { id:"600", name:"600 coach (via Waterford)", sub:"233, coach, Dart, L2" },
